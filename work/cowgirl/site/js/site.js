@@ -79,4 +79,64 @@
   });
   // weekend mornings open on the brunch menu
   if (tabs.length) select(tabs[(day === 0 || day === 6) && minute < 16 * 60 ? 1 : 0]);
+
+  // photo gallery: first 12 photos, a "show all" button, and a full-screen viewer
+  // (without JavaScript every photo shows and each one opens as a plain image)
+  var grid = document.querySelector('[data-gallery]');
+  var more = document.querySelector('[data-gallery-more]');
+  var box = document.querySelector('[data-lightbox]');
+  if (grid) {
+    var links = Array.prototype.slice.call(grid.querySelectorAll('a'));
+    if (more && links.length > 12) {
+      grid.classList.add('is-collapsed');
+      more.hidden = false;
+      more.addEventListener('click', function () {
+        grid.classList.remove('is-collapsed');
+        more.hidden = true;
+        links[12].focus();
+      });
+    }
+    if (box && typeof box.showModal === 'function') {
+      var img = box.querySelector('img'), cap = box.querySelector('figcaption'), count = box.querySelector('.lightbox__count');
+      var at = 0, opener = null;
+      var show = function (i) {
+        at = (i + links.length) % links.length;
+        var thumb = links[at].querySelector('img');
+        img.src = links[at].getAttribute('href');
+        img.alt = thumb.alt;
+        cap.textContent = thumb.alt;
+        count.textContent = (at + 1) + ' of ' + links.length;
+      };
+      links.forEach(function (a, i) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          opener = a;
+          show(i);
+          box.showModal();
+        });
+      });
+      box.addEventListener('click', function (e) {
+        var act = e.target.getAttribute && e.target.getAttribute('data-lb');
+        if (act === 'prev') show(at - 1);
+        else if (act === 'next') show(at + 1);
+        else if (act === 'close' || e.target === box) box.close();
+      });
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') show(at - 1);
+        if (e.key === 'ArrowRight') show(at + 1);
+      });
+      var x0 = null;
+      box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+        x0 = null;
+      });
+      box.addEventListener('close', function () {
+        if (grid.classList.contains('is-collapsed') && at >= 12) { grid.classList.remove('is-collapsed'); if (more) more.hidden = true; }
+        if (opener) opener.focus();
+      });
+    }
+  }
 })();

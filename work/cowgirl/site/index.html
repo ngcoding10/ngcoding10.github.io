@@ -64,6 +64,8 @@
       <a href="#menu">Menu</a>
       <a href="#inside">Look inside</a>
       <a href="#parties">Parties</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#merch">Merch</a>
       <a href="#visit">Hours &amp; directions</a>
     </nav>
     <a class="btn btn--red top__call" href="tel:+12126331133">212-633-1133</a>
@@ -113,7 +115,7 @@
         <p>The owners and staff are proud to be a part of uniting true wild-west spirit with the independent, creative energy of NYC.</p>
       </div>
       <div class="story__photos">
-        <img class="story__photo story__photo--a" src="img/window.jpg" alt="Booths and blue gingham tables along Cowgirl's front windows" width="1400" height="934" loading="lazy">
+        <img class="story__photo story__photo--a" src="img/window.jpg" alt="Bar-K: booths and blue gingham tables by the windows" width="1400" height="934" loading="lazy">
         <img class="story__photo story__photo--b" src="img/margs.jpg" alt="Two margaritas in front of the yellow neon Cowgirl sign" width="1400" height="1455" loading="lazy">
       </div>
     </div>
@@ -131,6 +133,7 @@
           <button class="tab" role="tab" id="tab-brunch" aria-controls="panel-brunch" aria-selected="false" type="button">Weekend brunch</button>
         </div>
       </div>
+      <p class="menu__order">Delivery: <a href="http://menus.fyi/22041">order through Seamless</a></p>
       <div class="menu__panel" id="panel-dinner" role="tabpanel" aria-labelledby="tab-dinner">
         <h3 class="menu__panel-title">Lunch &amp; dinner</h3>
         <div class="courses">
@@ -165,7 +168,7 @@
       <div class="inside__head">
         <p class="eyebrow">Look inside</p>
         <h2>Pull up a chair</h2>
-        <p>From the front windows on Hudson Street to the fireplace in the Western Lounge. Drag to look around and tap a room to move.</p>
+        <p>From the West 10th Street door through Bar-K and the main dining room to the fireplace in the Western Lounge. Drag to look around and tap a room to move.</p>
       </div>
       <div data-tour>
         <script type="application/json">
@@ -175,10 +178,11 @@
           "cta": "Step inside",
           "start": "front",
           "scenes": [
-            { "id": "front", "title": "Out front on Hudson Street", "type": "photo", "image": "tour/day.jpg",
+            { "id": "front", "title": "255 W. 10th Street", "type": "photo", "image": "tour/day.jpg",
               "hotspots": [ { "yaw": 0, "pitch": -4, "to": "bar", "label": "Come on in" } ] },
-            { "id": "bar", "title": "The front bar", "type": "photo", "image": "tour/bar.jpg" },
-            { "id": "dining", "title": "The dining room", "type": "pano", "haov": 160, "image": "tour/pano.jpg" },
+            { "id": "bar", "title": "Bar-K", "type": "photo", "image": "tour/bar.jpg",
+              "hotspots": [ { "yaw": -10, "pitch": -14, "label": "Private parties", "text": "Bar-K is one of Cowgirl's two party rooms" } ] },
+            { "id": "dining", "title": "The main dining room", "type": "pano", "haov": 160, "image": "tour/pano.jpg" },
             { "id": "lounge", "title": "The Western Lounge", "type": "photo", "image": "tour/lounge.jpg",
               "hotspots": [ { "yaw": 4, "pitch": -12, "label": "Private parties", "text": "Email parties@cowgirlnyc.com" } ] }
           ]
@@ -189,19 +193,162 @@
   </section>
 
   <section class="parties band band--paper" id="parties">
-    <div class="wrap parties__grid">
-      <img class="parties__photo" src="img/lounge.jpg" alt="The Western Lounge: wood-paneled walls, a stone fireplace, string lights and a pinball machine" width="1400" height="934" loading="lazy">
-      <div class="parties__text">
-        <p class="eyebrow">Private parties</p>
-        <h2>Throw it at Cowgirl</h2>
-        <p>Cowgirl hosts private parties, brunch parties and kids’ parties. Look over the menus, then get in touch to book.</p>
-        <ul class="docs">
-          <li><a href="https://www.cowgirlnyc.com/s/2026-Private-Parties-Menu.pdf">Private parties menu</a></li>
-          <li><a href="https://www.cowgirlnyc.com/s/2026-Private-Parties-Brunch-Menu.pdf">Brunch private parties menu</a></li>
-          <li><a href="https://www.cowgirlnyc.com/s/Kid-Party-Info-Sheet-2024-lmk6.pdf">Kids’ parties info sheet</a></li>
-        </ul>
-        <p class="parties__contact">Email <a href="mailto:parties@cowgirlnyc.com">parties@cowgirlnyc.com</a> or call <a href="tel:+12126331133">212-633-1133</a>.</p>
+    <div class="wrap">
+      <div class="parties__head">
+        <p class="eyebrow">Private events</p>
+        <h2>Two rooms for your party</h2>
+        <p>Cowgirl has 2 perfect spaces for your private party or event. Party menus offer a range of possibilities from appetizer packages to full dinners, with vegan and gluten free options available. Have something specific in mind? We’ll make it happen with a customized menu.</p>
       </div>
+      <div class="rooms">
+        <figure class="room"><img src="img/lounge.jpg" alt="The Western Lounge: wood-paneled walls, a stone fireplace, string lights and a pinball machine" width="1400" height="934" loading="lazy"><figcaption>The Western Lounge</figcaption></figure>
+        <figure class="room room--b"><img src="img/bark.jpg" alt="Bar-K: a bar with stools, blue gingham tables and lanterns" width="1400" height="934" loading="lazy"><figcaption>Bar-K</figcaption></figure>
+      </div>
+      <div class="partymenus">
+        <details class="partymenu" open>
+          <summary>Private parties</summary>
+          <h4 class="partymenu__group">Open bar choices</h4>
+          <div class="pkgs"><div class="pkg"><h4>The Cowgirl Standard</h4><ul><li>Beer &amp; Wine</li><li>Frozen Lime Margaritas</li></ul><p class="pkg__price">$20 per person, per hour</p></div><div class="pkg"><h4>The Posse Pleaser</h4><ul><li>Beer &amp; Wine</li><li>Standard Mixers</li><li>Lime Margaritas</li></ul><p class="pkg__price">$25 per person, per hour</p></div><div class="pkg"><h4>The King Ranch</h4><ul><li>Beer &amp; Wine</li><li>Top Shelf Cocktails</li><li>Top Shelf &amp; Flavored Margaritas</li></ul><p class="pkg__price">$30 per person, per hour</p></div></div>
+          <p class="partymenu__fine">2 hour minimum on open bar. Shots are not included in open bar packages.</p>
+          <h4 class="partymenu__group">Small bites, passed appetizers</h4>
+          <div class="pkgs"><div class="pkg"><h4>The Li’l Cowpoke</h4><ul><li>Chips &amp; Salsa</li><li>Guacamole</li><li>Black Bean &amp; Cheese Quesadillas</li></ul><p class="pkg__price">$24 per person</p></div><div class="pkg"><h4>The Rustler</h4><ul><li>Chips &amp; Salsa</li><li>Guacamole</li><li>Black Bean &amp; Cheese Quesadillas</li><li>Grilled Chicken Chimayo Skewers</li><li>Grilled Steak Quesadillas</li></ul><p class="pkg__price">$31 per person</p></div><div class="pkg"><h4>The Brahma Bull</h4><ul><li>Chips &amp; Salsa</li><li>Guacamole</li><li>Black Bean and Cheese Quesadillas</li><li>Cajun Fried Shrimp</li><li>Pulled Pork Sliders</li><li>Queso Skillet with Chorizo and Fresh Veggies</li></ul><p class="pkg__price">$38 per person</p></div></div>
+          <h4 class="partymenu__group">Dinner options</h4>
+          <div class="pkgs pkgs--wide">
+            <div class="pkg"><h4>The Round-Up</h4><p class="pkg__sub">Mains</p><ul><li>Chicken Fried Chicken Breast</li><li>Chicken Fried Steak</li><li>Cracker Meal Fried Catfish</li><li>Roasted Chicken</li><li>House-smoked BBQ Ribs</li><li>Angus Beef Chili or Vegetarian Chili</li><li>Roasted Vegetable Enchiladas</li><li>Blackened Salmon (add $8 per person)</li><li>Buttermilk Fried Shrimp (add $6 per person)</li></ul><p class="pkg__sub">Sides</p><ul><li>BBQ Beans</li><li>Black Beans &amp; Rice</li><li>Coleslaw</li><li>Corn on the Cob</li><li>Green Salad</li><li>Mac n’ Cheese</li><li>Mashed Potatoes &amp; Gravy</li><li>Southern Caesar Salad</li><li>Texas Cheese Grits</li><li>Cornbread</li><li>Buttermilk Biscuits</li></ul><p class="pkg__price">$34 per person: choose 2 mains &amp; 3 sides<br>$38 per person: choose 3 mains &amp; 3 sides</p></div>
+            <div class="pkg"><h4>Sizzling Fajitas</h4><ul><li>Grilled Chicken</li><li>Grilled Steak</li><li>Grilled Veggies</li><li>Soft Corn &amp; Flour Tortillas</li><li>Mixed Green Salad</li><li>Black Beans &amp; Rice</li><li>All the fixin’s: Jack cheese, pico de gallo, sour cream &amp; guacamole</li></ul><p class="pkg__price">$34 per person</p></div>
+          </div>
+          <h4 class="partymenu__group">Dessert</h4>
+          <div class="pkgs"><div class="pkg"><h4>All the Pies</h4><ul><li>Key Lime Pie, Apple Crumb and Pecan Pie, with fresh whipped cream</li></ul><p class="pkg__price">$9 per person</p></div><div class="pkg"><h4>Brownie Bites Platter</h4><ul></ul><p class="pkg__price">$8 per person</p></div></div>
+        </details>
+        <details class="partymenu">
+          <summary>Private brunch parties</summary>
+          <h4 class="partymenu__group">Brunch buffet</h4>
+          <div class="pkgs"><div class="pkg"><h4>Brunch Buffet</h4><ul><li>Scrambled Eggs</li><li>Soft Flour and Corn Tortillas</li><li>Black Eyed Pea Salsa and Pico de Gallo</li><li>Texas Cheese Grits</li><li>Silver Dollar Pancakes with Maple Syrup</li><li>Thick-Cut Hickory Smoked Bacon</li><li>Field Greens Salad</li><li>Fresh Baked Biscuits</li><li>Includes Coffee or Tea</li></ul><p class="pkg__price">$32 per person</p><p class=pkg__note>Add Chicken Fried Chicken for $37 per person</p></div></div>
+          <h4 class="partymenu__group">Open bar choices</h4>
+          <div class="pkgs"><div class="pkg"><h4>Bottomless Standard</h4><ul><li>Beer &amp; Wine</li><li>Frozen Lime Margaritas</li><li>Mimosa</li></ul><p class="pkg__price">$35 per person, 90 minutes</p></div><div class="pkg"><h4>The Posse Pleaser</h4><ul><li>Beer &amp; Wine</li><li>Standard Mixers</li><li>Lime Margaritas</li></ul><p class="pkg__price">$25 per person, per hour</p></div><div class="pkg"><h4>The King Ranch</h4><ul><li>Beer &amp; Wine</li><li>Premium Cocktails</li><li>Premium &amp; Flavored Margaritas</li></ul><p class="pkg__price">$30 per person, per hour</p></div></div>
+          <p class="partymenu__fine">2 hour minimum on open bar. Shots are not included in open bar packages.</p>
+          <h4 class="partymenu__group">Small bites, passed appetizers</h4>
+          <div class="pkgs"><div class="pkg"><h4>The Li’l Cowpoke</h4><ul><li>Chips &amp; Salsa</li><li>Guacamole</li><li>Black Bean &amp; Cheese Quesadillas</li></ul><p class="pkg__price">$24 per person</p></div><div class="pkg"><h4>The Brunch Rustler</h4><ul><li>Chips &amp; Salsa</li><li>Guacamole</li><li>Black Bean &amp; Cheese Quesadillas</li><li>French Toast Bites with Maple Syrup</li><li>Chicken Fried Chicken Bites</li></ul><p class="pkg__price">$32 per person</p></div></div>
+          <h4 class="partymenu__group">Dessert</h4>
+          <div class="pkgs"><div class="pkg"><h4>All the Pies</h4><ul><li>Key Lime Pie, Apple Crumb and Pecan Pie, with fresh whipped cream</li></ul><p class="pkg__price">$9 per person</p></div><div class="pkg"><h4>Brownie Bites Platter</h4><ul><li>Made with Belgium’s Premium Callebaut Chocolate</li></ul><p class="pkg__price">$8 per person</p></div></div>
+        </details>
+        <details class="partymenu">
+          <summary>Kids’ parties</summary>
+          <div class="pkgs"><div class="pkg"><h4>Lil Cowpokes Parties</h4><ul><li>Ages 2 to 12 years</li><li>Chicken Fried Chicken Fingers &amp; Cheese Quesadillas with Cowgirl French Fries and Carrot Sticks</li><li>To quench yer thirst: Juice, Milk or Soda Water</li><li>Birthday Cupcake</li></ul><p class="pkg__price">$25 per child</p></div><div class="pkg"><h4>For the Adults</h4><ul><li>Cowgirl Chips and Black Eyed Pea Salsa</li><li>Guacamole</li><li>Black Bean and Cheese Quesadillas</li><li>To quench yer thirst: Unlimited Soft Drinks, Coffee or Tea</li></ul><p class="pkg__price">$25 per person</p><p class=pkg__note>Full bar available on request</p></div><div class="pkg"><h4>Kids party extras</h4><ul><li>Western-themed Piñatas: $75 filled, $40 un-filled</li><li>Cowgirls and Cowboys Hats and Bandana Set: $10 each</li><li>Mini-Goody Bag, filled with retro candies: $6 each</li><li>Additional Cupcakes: $5 a piece</li></ul><p class="pkg__price"></p></div></div>
+        </details>
+      </div>
+      <div class="parties__foot">
+        <p>Bar options: choose an open bar package, run a tab based on consumption, or have a cash bar.</p>
+        <p class="parties__contact">Booking a private event? Email <a href="mailto:parties@cowgirlnyc.com">parties@cowgirlnyc.com</a> or call <a href="tel:+12126331133">212-633-1133</a>.</p>
+        <p class="parties__print">Printable menus: <a href="https://www.cowgirlnyc.com/s/2026-Private-Parties-Menu.pdf">private parties</a> · <a href="https://www.cowgirlnyc.com/s/2026-Private-Parties-Brunch-Menu.pdf">brunch parties</a> · <a href="https://www.cowgirlnyc.com/s/Kid-Party-Info-Sheet-2024-lmk6.pdf">kids’ parties</a> (PDF)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery band band--white" id="gallery">
+    <div class="wrap">
+      <p class="eyebrow">Photo gallery</p>
+      <h2>Around the ranch</h2>
+      <p class="gallery__lede">Window displays, Pride, parties, coloring contests and plenty of margaritas. Tap a photo to see it bigger.</p>
+      <ul class="gallery__grid" data-gallery>
+        <li><a href="img/gallery/04.jpg"><img src="img/gallery/t/04.jpg" alt="Bar tables at Cowgirl New York with checkered tablecloths" width="480" height="643" loading="lazy"></a></li>
+        <li><a href="img/gallery/05.jpg"><img src="img/gallery/t/05.jpg" alt="Western Lounge vintage lamp, Cowgirl New York" width="480" height="643" loading="lazy"></a></li>
+        <li><a href="img/gallery/06.jpg"><img src="img/gallery/t/06.jpg" alt="Bar decor at Cowgirl New York" width="480" height="643" loading="lazy"></a></li>
+        <li><a href="img/gallery/07.jpg"><img src="img/gallery/t/07.jpg" alt="Main bar at Cowgirl New York" width="480" height="643" loading="lazy"></a></li>
+        <li><a href="img/gallery/08.jpg"><img src="img/gallery/t/08.jpg" alt="Antler Chandeliers at Cowgirl New York" width="480" height="643" loading="lazy"></a></li>
+        <li><a href="img/gallery/09.jpg"><img src="img/gallery/t/09.jpg" alt="Fundraiser Events for Greenwich House by Cowgirl New York" width="480" height="643" loading="lazy"></a></li>
+        <li><a href="img/gallery/10.jpg"><img src="img/gallery/t/10.jpg" alt="West Village decor Western at Cowgirl New York" width="480" height="643" loading="lazy"></a></li>
+        <li><a href="img/gallery/11.jpg"><img src="img/gallery/t/11.jpg" alt="Vintage decor, Western at Cowgirl New York. Western sconce" width="480" height="643" loading="lazy"></a></li>
+        <li><a href="img/gallery/12.jpg"><img src="img/gallery/t/12.jpg" alt="Best window displays in West Village New York, Cowgirl" width="480" height="643" loading="lazy"></a></li>
+        <li><a href="img/gallery/13.jpg"><img src="img/gallery/t/13.jpg" alt="Diverse staff at Cowgirl New York" width="480" height="643" loading="lazy"></a></li>
+        <li><a href="img/gallery/14.jpg"><img src="img/gallery/t/14.jpg" alt="Cowgirl Outdoor Dining" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/15.jpg"><img src="img/gallery/t/15.jpg" alt="Vintage Ad for Cowgirl NYC" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/16.jpg"><img src="img/gallery/t/16.jpg" alt="Dolly Parton at Cowgirl New York with staff" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/17.jpg"><img src="img/gallery/t/17.jpg" alt="Coloring contest at Cowgirl New York" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/18.jpg"><img src="img/gallery/t/18.jpg" alt="Candy bags for children&#x27;s party" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/19.jpg"><img src="img/gallery/t/19.jpg" alt="Cowgirl during Gay Pride week in New York" width="480" height="360" loading="lazy"></a></li>
+        <li><a href="img/gallery/20.jpg"><img src="img/gallery/t/20.jpg" alt="Decorated ram skull sconce at Cowgirl New York" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/21.jpg"><img src="img/gallery/t/21.jpg" alt="Mirror with horns on frame at Cowgirl New York" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/22.jpg"><img src="img/gallery/t/22.jpg" alt="Gay Pride in the West Village at Cowgirl New York" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/23.jpg"><img src="img/gallery/t/23.jpg" alt="Carnitas Taco at Cowgirl New York" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/24.jpg"><img src="img/gallery/t/24.jpg" alt="Chicken Wings at Cowgirl New York" width="480" height="360" loading="lazy"></a></li>
+        <li><a href="img/gallery/25.jpg"><img src="img/gallery/t/25.jpg" alt="Window displays, mannequin wearing a gnome hat at Cowgirl New York" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/26.jpg"><img src="img/gallery/t/26.jpg" alt="Window displays at Cowgirl New York. Mannequin with fur coat and baby carriage full of Christmas gifts" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/27.jpg"><img src="img/gallery/t/27.jpg" alt="Corndog tucked onto a bookshelf at Cowgirl New York" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/28.jpg"><img src="img/gallery/t/28.jpg" alt="Vintage general store with Western and old time candies at Cowgirl New York" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/29.jpg"><img src="img/gallery/t/29.jpg" alt="Coloring contest Frida Kahlo at Cowgirl New York" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/30.jpg"><img src="img/gallery/t/30.jpg" alt="Bar regular at Cowgirl New York" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/31.jpg"><img src="img/gallery/t/31.jpg" alt="Cowgirl T-shirts available for sale at Cowgirl New York" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/33.jpg"><img src="img/gallery/t/33.jpg" alt="Dining room with checkered tablecloths and wooden booths and western decor at Cowgirl, New York" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/34.jpg"><img src="img/gallery/t/34.jpg" alt="Three people dressed up at the bar, one in a Feliz Navidad T-shirt" width="480" height="360" loading="lazy"></a></li>
+        <li><a href="img/gallery/35.jpg"><img src="img/gallery/t/35.jpg" alt="Someone in a long red velvet costume by the front door" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/36.jpg"><img src="img/gallery/t/36.jpg" alt="Four staff in western outfits: cowboy hats, overalls and plaid" width="480" height="360" loading="lazy"></a></li>
+        <li><a href="img/gallery/37.jpg"><img src="img/gallery/t/37.jpg" alt="A chicken-fried plate with cream gravy, mashed potatoes and corn on the cob" width="480" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/38.jpg"><img src="img/gallery/t/38.jpg" alt="NYC Private Parties Cowgirl New York" width="480" height="359" loading="lazy"></a></li>
+        <li><a href="img/gallery/39.jpg"><img src="img/gallery/t/39.jpg" alt="A frozen margarita in a mason jar with a lime wedge" width="480" height="605" loading="lazy"></a></li>
+        <li><a href="img/gallery/40.jpg"><img src="img/gallery/t/40.jpg" alt="Sex and the City filming at Cowgirl" width="480" height="600" loading="lazy"></a></li>
+        <li><a href="img/gallery/41.jpg"><img src="img/gallery/t/41.jpg" alt="Western Lounge NYC Cowgirl" width="480" height="320" loading="lazy"></a></li>
+        <li><a href="img/gallery/42.jpg"><img src="img/gallery/t/42.jpg" alt="Ceiling detail at Cowgirl New York" width="480" height="320" loading="lazy"></a></li>
+        <li><a href="img/gallery/43.jpg"><img src="img/gallery/t/43.jpg" alt="Private party room west village" width="480" height="320" loading="lazy"></a></li>
+        <li><a href="img/gallery/44.jpg"><img src="img/gallery/t/44.jpg" alt="Restaurant front Cowgirl New York" width="480" height="320" loading="lazy"></a></li>
+        <li><a href="img/gallery/45.jpg"><img src="img/gallery/t/45.jpg" alt="Western Lounge Cowgirl New York" width="480" height="320" loading="lazy"></a></li>
+        <li><a href="img/gallery/46.jpg"><img src="img/gallery/t/46.jpg" alt="Cowgirl from outside showing a bench by the front doors" width="480" height="320" loading="lazy"></a></li>
+        <li><a href="img/gallery/47.jpg"><img src="img/gallery/t/47.jpg" alt="Western Lounge at Cowgirl with dim lights" width="480" height="320" loading="lazy"></a></li>
+        <li><a href="img/gallery/48.jpg"><img src="img/gallery/t/48.jpg" alt="Dining room at Cowgirl New York" width="480" height="320" loading="lazy"></a></li>
+        <li><a href="img/gallery/49.jpg"><img src="img/gallery/t/49.jpg" alt="Private Party room at Cowgirl New York" width="480" height="320" loading="lazy"></a></li>
+        <li><a href="img/gallery/50.jpg"><img src="img/gallery/t/50.jpg" alt="Private party room at Cowgirl New York, table checkered detail" width="480" height="320" loading="lazy"></a></li>
+        <li><a href="img/gallery/51.jpg"><img src="img/gallery/t/51.jpg" alt="Bar-K: a long bar, checkered tables and windows onto the street" width="480" height="320" loading="lazy"></a></li>
+        <li><a href="img/gallery/52.jpg"><img src="img/gallery/t/52.jpg" alt="Friendly Staff at Cowgirl New York" width="480" height="480" loading="lazy"></a></li>
+        <li><a href="img/gallery/53.jpg"><img src="img/gallery/t/53.jpg" alt="Private Party events at Cowgirl New York" width="480" height="360" loading="lazy"></a></li>
+        <li><a href="img/gallery/54.jpg"><img src="img/gallery/t/54.jpg" alt="Private Party Room Bar" width="478" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/55.jpg"><img src="img/gallery/t/55.jpg" alt="Private Party West Village Cowgirl" width="478" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/56.jpg"><img src="img/gallery/t/56.jpg" alt="Themed parties at Cowgirl New York" width="478" height="640" loading="lazy"></a></li>
+        <li><a href="img/gallery/57.jpg"><img src="img/gallery/t/57.jpg" alt="Gay Pride Festivities and Staff Cowgirl New York" width="480" height="360" loading="lazy"></a></li>
+        <li><a href="img/gallery/01.jpg"><img src="img/gallery/t/01.jpg" alt="Cowgirl New York in Wall Street Journal during pandemic" width="480" height="289" loading="lazy"></a></li>
+        <li><a href="img/gallery/02.jpg"><img src="img/gallery/t/02.jpg" alt="Cowgirl Boots Vogue article Cowboy" width="480" height="1040" loading="lazy"></a></li>
+        <li><a href="img/gallery/03.jpg"><img src="img/gallery/t/03.jpg" alt="Cowgirl with tables ready for customers during the Covid Pandemic" width="480" height="1041" loading="lazy"></a></li>
+        <li><a href="img/gallery/32.jpg"><img src="img/gallery/t/32.jpg" alt="Article of Sherry Delamarter at Cowgirl New York" width="480" height="640" loading="lazy"></a></li>
+      </ul>
+      <p class="gallery__more-row"><button class="btn btn--red" type="button" data-gallery-more hidden>Show all 57 photos</button></p>
+    </div>
+    <dialog class="lightbox" data-lightbox aria-label="Photo viewer">
+      <figure class="lightbox__fig"><img alt=""><figcaption></figcaption></figure>
+      <button class="lightbox__btn lightbox__prev" type="button" data-lb="prev" aria-label="Previous photo">‹</button>
+      <button class="lightbox__btn lightbox__next" type="button" data-lb="next" aria-label="Next photo">›</button>
+      <button class="lightbox__btn lightbox__close" type="button" data-lb="close" aria-label="Close">×</button>
+      <p class="lightbox__count" aria-live="polite"></p>
+    </dialog>
+  </section>
+
+  <section class="merch band band--paper" id="merch">
+    <div class="wrap merch__grid">
+      <div class="merch__text">
+        <p class="eyebrow">Merch</p>
+        <h2>Take a little Cowgirl home</h2>
+        <p class="merch__price"><span>T-Shirts, Tank Tops and Camisole Tanks</span> <b>$23</b></p>
+        <p>Pick one up at Cowgirl, 519 Hudson Street.</p>
+      </div>
+      <ul class="merch__photos">
+        <li><img src="img/merch-1.jpg" alt="Navy Cowgirl T-shirt with a pink guitar and cactus print reading 519 Hudson St. NYC" width="800" height="1067" loading="lazy"></li>
+        <li><img src="img/merch-2.jpg" alt="Black tank top with a pink Cowgirl square-dancers print" width="800" height="1067" loading="lazy"></li>
+        <li><img src="img/merch-3.jpg" alt="Navy camisole tank with the pink Cowgirl square-dancers print" width="800" height="1067" loading="lazy"></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hof band band--night" id="hall-of-fame">
+    <div class="wrap hof__grid">
+      <div>
+        <p class="eyebrow">Cowgirl Hall of Fame nomination</p>
+        <h2>Cowgirls helping Cowgirls</h2>
+        <p>Cowgirl’s birth name was The Cowgirl Hall of Fame, so christened when the original Museum was in Hereford, Texas. The Museum was founded by Margaret Formby; you’ll find her pictures in the Main Dining Room, with a small star on the frames.</p>
+        <p>Now Sherry Delamarter, who opened Cowgirl in 1989, has been nominated to be an Inductee into the National Cowgirl Museum and Hall of Fame in Fort Worth, Texas. To celebrate, she is creating a charitable fund to help Cowgirl Inductees from the past with their present needs, honoring different Cowgirls along the way, like Norma Sanders, America’s only Cowgirl auctioneer.</p>
+        <p class="hof__links"><a class="btn btn--paper" href="https://www.cowgirlnyc.com/s/Sherry-Table-Tent-2.pdf">Read Sherry’s letter (PDF)</a> <a class="btn btn--ghost" href="https://www.cowgirlnyc.com/s/Norma-Table-Tent.pdf">Who is Norma Sanders? (PDF)</a></p>
+        <p class="hof__small">Both letters have a code to scan to donate. Follow along on <a href="https://www.facebook.com/cowgirlhalloffame/">Facebook</a>.</p>
+      </div>
+      <blockquote class="hof__quote">
+        <p>“It was then and there that I knew I wanted to be a Cowgirl. I also decided to learn how to wink.”</p>
+        <footer>Sherry, on seeing Dale Evans ride into the arena at the Fort Worth Stockyards</footer>
+      </blockquote>
     </div>
   </section>
 
@@ -212,7 +359,7 @@
       <ul class="press__list">
         <li><a href="https://www.nytimes.com/2023/04/08/nyregion/cowgirl-west-village.html"><span class="press__outlet">The New York Times</span><span class="press__title">It was just a bench. So why do I miss it so much?</span><span class="press__date">April 2023</span></a></li>
         <li><span class="press__outlet">New York Magazine</span><span class="press__title">It Must Be Nice to Be a West Village Girl</span><span class="press__date">May 2025</span></li>
-        <li><span class="press__outlet">Garden &amp; Gun</span><span class="press__title">The Big Apple of My Eye</span><span class="press__date">May 2024</span></li>
+        <li><a href="https://www.cowgirlnyc.com/s/Garden_Gun2024.pdf"><span class="press__outlet">Garden &amp; Gun</span><span class="press__title">The Big Apple of My Eye</span><span class="press__date">May 2024</span></a></li>
         <li><a href="https://www.elle.com/culture/travel-food/a42969473/restaurants-are-the-new-runways/"><span class="press__outlet">ELLE</span><span class="press__title">Restaurants Are the New Runways</span><span class="press__date">February 2023</span></a></li>
         <li><a href="https://newyorksimply.com/new-york-city-best-margaritas-nyc/"><span class="press__outlet">New York Simply</span><span class="press__title">18 Magnificent Margaritas in New York City</span><span class="press__date">August 2023</span></a></li>
         <li><a href="https://www.nytimes.com/2019/06/20/travel/pride-nyc.html"><span class="press__outlet">The New York Times</span><span class="press__title">36 Hours of New York City Pride</span><span class="press__date">June 2019</span></a></li>
@@ -245,7 +392,9 @@
         <p class="visit__phone"><a href="tel:+12126331133">212-633-1133</a></p>
         <p><a href="mailto:info@cowgirlnyc.com">info@cowgirlnyc.com</a></p>
         <p class="visit__social"><a href="https://www.instagram.com/cowgirlnyc/">Instagram</a> · <a href="https://www.facebook.com/cowgirlhalloffame/">Facebook</a></p>
-        <p class="visit__merch">Ask about Cowgirl T-shirts, tank tops and camisole tanks, $23.</p>
+        <p class="visit__extra"><a href="http://menus.fyi/22041">Order delivery through Seamless</a></p>
+        <p class="visit__extra">Visit our sister restaurant, <a href="http://cowgirlseahorse.com/">Cowgirl SeaHorse</a>, in the South Street Seaport.</p>
+        <p class="visit__merch"><a href="#merch">Cowgirl T-shirts and tanks, $23</a></p>
       </div>
     </div>
   </section>
