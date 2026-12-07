@@ -174,8 +174,49 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); div.click(); }
       });
       if (!hs.to) {
-        div.addEventListener('click', function () { div.classList.toggle('is-open'); });
+        div.addEventListener('click', function () {
+          div.classList.toggle('is-open');
+          requestAnimationFrame(function () { placeLabels([div]); });
+        });
       }
+      // keep the label inside the frame as the view turns (Pannellum moves the hotspot by rewriting its style)
+      if (labelWatch) labelWatch.observe(div, { attributes: true, attributeFilter: ['style'] });
+      ['mouseenter', 'focus'].forEach(function (ev) {
+        div.addEventListener(ev, function () { requestAnimationFrame(function () { placeLabels([div]); }); });
+      });
+    }
+
+    // labels near the edge of the frame slide sideways (staying attached to their dot), and go above the
+    // dot when there is no room below it, so no label is cut off on a narrow phone screen
+    var labelWatch = window.MutationObserver ? new MutationObserver(function (list) {
+      var divs = [];
+      list.forEach(function (m) { if (divs.indexOf(m.target) < 0) divs.push(m.target); });
+      placeLabels(divs);
+    }) : null;
+    function placeLabels(divs) {
+      var box = stage.getBoundingClientRect(), pad = 8, gap = 8, jobs = [];
+      // read everything first, then write, so the browser lays out once
+      divs.forEach(function (div) {
+        var label = div.querySelector('.sf-hs__label'), dot = div.querySelector('.sf-hs__dot');
+        if (!label || !dot || !label.textContent) return;
+        jobs.push({ label: label, d: dot.getBoundingClientRect(), w: label.offsetWidth, h: label.offsetHeight });
+      });
+      jobs.forEach(function (j) {
+        var half = j.w / 2, cx = j.d.left + j.d.width / 2, shift = 0;
+        if (cx - half < box.left + pad) shift = box.left + pad - (cx - half);
+        else if (cx + half > box.right - pad) shift = box.right - pad - (cx + half);
+        var most = half;  // at most until the label's edge reaches the middle of its dot
+        shift = Math.round(Math.max(-most, Math.min(most, shift)));
+        var above = j.d.bottom + gap + j.h > box.bottom - pad && j.d.top - gap - j.h >= box.top + pad;
+        if (j.label._sfShift !== shift) {
+          j.label._sfShift = shift;
+          j.label.style.transform = shift ? 'translateX(calc(-50% + ' + shift + 'px))' : '';
+        }
+        if (j.label._sfAbove !== above) {
+          j.label._sfAbove = above;
+          j.label.classList.toggle('is-above', above);
+        }
+      });
     }
 
     // widest view (degrees across) whose height still fits inside a photo that is vaov degrees tall

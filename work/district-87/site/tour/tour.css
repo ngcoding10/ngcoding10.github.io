@@ -175,6 +175,9 @@
 .sf-hs__label b { font-weight: 600; }
 .sf-hs__label i { font-style: normal; opacity: 0.85; display: none; }
 .sf-hs--info .sf-hs__label { top: 22px; opacity: 0; transition: opacity 0.2s; }
+/* no room below the dot (tour.js decides): show the label above it */
+.sf-hs .sf-hs__label.is-above { top: auto; bottom: 30px; }
+.sf-hs--info .sf-hs__label.is-above { top: auto; bottom: 22px; }
 .sf-hs--info:hover .sf-hs__label,
 .sf-hs--info:focus-visible .sf-hs__label,
 .sf-hs--info.is-open .sf-hs__label { opacity: 1; }
