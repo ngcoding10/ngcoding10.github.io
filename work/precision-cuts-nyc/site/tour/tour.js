@@ -178,6 +178,13 @@
       }
     }
 
+    // widest view (degrees across) whose height still fits inside a photo that is vaov degrees tall
+    function fitHfov(vaov) {
+      var w = stage.clientWidth, h = stage.clientHeight;
+      if (!w || !h) return 180;
+      return 2 * Math.atan(Math.tan(vaov / 360 * Math.PI) * w / h) * 180 / Math.PI;
+    }
+
     function toPannellumScene(s, size) {
       var out = {
         type: 'equirectangular',
@@ -192,10 +199,16 @@
         out.haov = haov;
         out.vaov = vaov;
         out.vOffset = s.vOffset || 0;
-        out.hfov = s.hfov || Math.min(haov * 0.8, 90);
+        // start zoomed in enough that the photo fills the frame top to bottom (tall phone frames need this)
+        out.hfov = Math.min(s.hfov || Math.min(haov * 0.8, 90), fitHfov(vaov));
+        out.minHfov = Math.min(50, out.hfov);
         out.maxHfov = Math.min(haov, 100);
         out.minPitch = -vaov / 2 + (s.vOffset || 0);
         out.maxPitch = vaov / 2 + (s.vOffset || 0);
+        // keep the view inside the photo: no turning past its left/right edge, and (with fit() below)
+        // no dark bands above and below it on tall phone screens
+        if (haov < 360) { out.minYaw = -haov / 2; out.maxYaw = haov / 2; }
+        out.avoidShowingBackground = true;
         out.autoRotate = 0;
       }
       out.hotSpots = (s.hotspots || []).map(function (hs) {
@@ -249,6 +262,7 @@
           scenes: pScenes
         });
         viewer.on('load', function () {
+          setTimeout(fit, 30);
           root.classList.remove('is-loading');
           root.classList.add('is-live');
           status.textContent = 'Now viewing: ' + (byId[current].title || '');
@@ -272,6 +286,19 @@
       });
     }
 
+    // Partial photos: zoom in just enough that the photo fills the frame top to bottom. Pannellum only
+    // applies this limit when the zoom changes, so re-apply it on every scene load and resize.
+    function fit() {
+      if (!viewer) return;
+      var s = byId[viewer.getScene()];
+      if (s && (s.type === 'pano' || s.type === 'photo')) viewer.setHfov(viewer.getHfov(), false);
+    }
+    var fitTimer = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(fitTimer);
+      fitTimer = setTimeout(fit, 150);
+    });
+
     function go(id) {
       if (!byId[id]) return;
       if (!viewer) { current = id; setCurrent(id); start(); return; }
@@ -285,7 +312,7 @@
     function setMaxIcon() {
       fullBtn.innerHTML = isMax() ? ICON.close : ICON.full;
       fullBtn.setAttribute('aria-label', isMax() ? 'Exit full screen' : 'Full screen');
-      if (viewer && viewer.resize) setTimeout(function () { viewer.resize(); }, 60);
+      if (viewer && viewer.resize) setTimeout(function () { viewer.resize(); fit(); }, 60);
     }
     fullBtn.addEventListener('click', function () {
       if (document.fullscreenElement === root) { document.exitFullscreen(); return; }
