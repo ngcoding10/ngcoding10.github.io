@@ -202,7 +202,13 @@
         jobs.push({ label: label, d: dot.getBoundingClientRect(), w: label.offsetWidth, h: label.offsetHeight });
       });
       jobs.forEach(function (j) {
-        var half = j.w / 2, cx = j.d.left + j.d.width / 2, shift = 0;
+        var half = j.w / 2, cx = j.d.left + j.d.width / 2, cy = j.d.top + j.d.height / 2, shift = 0;
+        // a dot whose middle has left the frame hides its label (it could only show cut off)
+        var off = cx < box.left || cx > box.right || cy < box.top || cy > box.bottom;
+        if (j.label._sfOff !== off) {
+          j.label._sfOff = off;
+          j.label.classList.toggle('is-off', off);
+        }
         if (cx - half < box.left + pad) shift = box.left + pad - (cx - half);
         else if (cx + half > box.right - pad) shift = box.right - pad - (cx + half);
         var most = half;  // at most until the label's edge reaches the middle of its dot

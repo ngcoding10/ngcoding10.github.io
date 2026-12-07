@@ -178,6 +178,7 @@
 /* no room below the dot (tour.js decides): show the label above it */
 .sf-hs .sf-hs__label.is-above { top: auto; bottom: 30px; }
 .sf-hs--info .sf-hs__label.is-above { top: auto; bottom: 22px; }
+.sf-hs .sf-hs__label.is-off { visibility: hidden; }
 .sf-hs--info:hover .sf-hs__label,
 .sf-hs--info:focus-visible .sf-hs__label,
 .sf-hs--info.is-open .sf-hs__label { opacity: 1; }
