@@ -140,11 +140,13 @@ a { color: inherit; }
 }
 
 /* ---------- project viewer ---------- */
-.viewer { height: 100vh; height: 100dvh; display: grid; grid-template-rows: var(--bar-h) minmax(0, 1fr); overflow: hidden; }
+/* minmax(0, 1fr) and min-width: 0 matter: without them a long shop name makes the whole page wider than a phone (Dec 2026). */
+.viewer { height: 100vh; height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--bar-h) minmax(0, 1fr); overflow: hidden; }
+.viewer > * { min-width: 0; max-width: 100vw; }
 .viewer .sbar { position: relative; }
-.proj { display: flex; align-items: center; gap: 10px; min-width: 0; margin-left: 8px; padding-left: 16px; border-left: 1px solid #3a3732; }
-.proj__name { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.proj .chip { background: #26302b; color: #bfe0d3; }
+.proj { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 0 1 auto; margin-left: 8px; padding-left: 16px; border-left: 1px solid #3a3732; }
+.proj__name { min-width: 0; font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.proj .chip { flex: none; background: #26302b; color: #bfe0d3; }
 .tools { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
 .seg { display: inline-flex; padding: 3px; border-radius: 999px; background: #26241f; }
 .seg button { font: 600 13px/1 var(--sans); color: #bdb7aa; background: transparent; border: 0; border-radius: 999px; padding: 9px 14px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
@@ -169,11 +171,13 @@ a { color: inherit; }
 @media (max-width: 760px) {
   :root { --bar-h: 54px; }
   .viewer .brand__name, .seg, .tools .open-label, .stage__hint { display: none; }
+  .viewer .sbar { gap: 12px; padding: 0 12px; }
   .proj { margin-left: 0; padding-left: 12px; }
-  .stage { padding: 8px; background: var(--ink); }
-  .stage .frame, .stage[data-mode="phone"] .frame { width: 100%; height: 100%; border-radius: 14px; padding: 0; border: 0; grid-template-rows: minmax(0, 1fr); }
+  .proj__name { font-size: 14px; line-height: 1.2; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .stage { padding: 0; background: var(--ink); }   /* full width: the site gets the whole phone screen */
+  .stage .frame, .stage[data-mode="phone"] .frame { width: 100%; height: 100%; border-radius: 0; padding: 0; border: 0; box-shadow: none; grid-template-rows: minmax(0, 1fr); }
   .stage .chrome { display: none; }
   .stage[data-mode="phone"] iframe { border-radius: 0; }
   .tools .btn { padding: 0 12px; min-height: 36px; }
 }
-@media (max-width: 400px) { .proj .chip { display: none; } }
+@media (max-width: 480px) { .proj .chip { display: none; } }
