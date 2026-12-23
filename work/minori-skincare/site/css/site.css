@@ -213,3 +213,4 @@ section { padding: 3.5rem 1.1rem; }
   .visit { grid-template-columns: 1fr 1fr; align-items: center; max-width: none; }
   .visit > div { max-width: 520px; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main dd,main dl>*{min-width:0}main dd a{overflow-wrap:anywhere}}

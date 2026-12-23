@@ -570,3 +570,4 @@ small { font-size: .88em; }
   .labels__side { grid-column: auto; grid-template-columns: 1fr; }
   .labels__side .booknote { grid-column: auto; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}.product>*{min-width:0}.product{grid-template-columns:96px minmax(0,1fr)}.product>img{width:96px}}

@@ -220,3 +220,4 @@ address { font-style: normal; font-size: 1.15rem; margin-bottom: .5rem; }
 .phonebar a:first-child { background: var(--red); }
 .phonebar a:focus-visible { outline: 3px solid #ffd84d; outline-offset: -3px; }
 @media (min-width: 860px) { .phonebar { display: none; } body { padding-bottom: 0; } }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main a{overflow-wrap:anywhere}}

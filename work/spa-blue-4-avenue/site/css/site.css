@@ -188,3 +188,4 @@ h2 { font-size: clamp(2.1rem, 7vw, 3.4rem); text-transform: uppercase; }
   .visit__grid { grid-template-columns: 1.1fr 1fr; align-items: start; gap: 64px; }
   .facts { grid-template-columns: 1fr 1fr; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main *{min-width:0}}

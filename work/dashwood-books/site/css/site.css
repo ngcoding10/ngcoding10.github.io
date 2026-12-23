@@ -310,3 +310,4 @@ p { margin: 0 0 1em; }
   .phone-bar svg { width: 1.35rem; height: 1.35rem; }
   .phone-bar a:focus-visible { outline-offset: -4px; box-shadow: none; outline-color: var(--pink); }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main{overflow-x:clip}}

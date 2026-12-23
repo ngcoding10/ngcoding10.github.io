@@ -336,3 +336,4 @@ h2 em, h1 em { font-style: italic; font-weight: 400; }
   .foot__grid { grid-template-columns: auto 1fr 1fr; gap: 56px; align-items: start; }
   .quickbar { display: none; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}.btn{white-space:normal;max-width:100%}main *{min-width:0}@media(max-width:345px){main li *{overflow-wrap:anywhere}main h3{font-size:1.45rem;overflow-wrap:anywhere}}}

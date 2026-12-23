@@ -189,3 +189,4 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
   .visit__grid { grid-template-columns: 1fr 1fr; gap: 60px; }
   .visit__grid h3:first-child { margin-top: 0; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main *{min-width:0}@media(max-width:345px){.addons{grid-template-columns:1fr}}.item__head{flex-wrap:wrap}h4 .tag{white-space:normal}.item__head h4{overflow-wrap:anywhere}@media(max-width:345px){.item__head{font-size:.94em}}}

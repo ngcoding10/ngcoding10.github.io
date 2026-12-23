@@ -426,3 +426,4 @@ section { scroll-margin-top: 12px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}.roster{grid-template-columns:repeat(3,minmax(0,1fr))}.roster__name{overflow-wrap:anywhere;font-size:1.1rem}main p a{overflow-wrap:anywhere}main{overflow-x:clip}}

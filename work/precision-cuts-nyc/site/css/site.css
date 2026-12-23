@@ -371,3 +371,4 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}.barber>*{min-width:0}@media(max-width:360px){.barber{gap:12px}.barber .btn{padding-inline:12px;white-space:normal}}main,section{overflow-x:clip}.team{grid-template-columns:minmax(0,1fr)}.barber__body{min-width:0}@media(max-width:360px){.barber__ring{width:76px;height:76px}.barber .btn{font-size:1rem}.barber h3{font-size:1.6rem}}}

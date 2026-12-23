@@ -397,3 +397,4 @@ address { margin-bottom: 16px; font-style: normal; font-size: 1.125rem; line-hei
 .quickbar a:hover { background: var(--ai); color: #fff; }
 .quickbar a:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
 @media (min-width: 900px) { .quickbar { display: none; } }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main *{min-width:0}.artist img{max-width:100%}.artist summary,.artist__name,.artist p{overflow-wrap:break-word}.artist:has(details[open]){grid-template-columns:88px minmax(0,1fr);gap:6px 12px;padding:12px}.artist:has(details[open]) summary{font-size:1.1rem;flex-wrap:wrap}.hours th,.hours td{font-size:.94rem}}

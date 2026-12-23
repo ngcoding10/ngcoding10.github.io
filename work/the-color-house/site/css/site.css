@@ -509,3 +509,4 @@ body { padding-bottom: calc(54px + env(safe-area-inset-bottom, 0px)); }
   body { padding: 0; background: #fff; }
   .more > *:not(summary) { display: block; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main *{min-width:0}}

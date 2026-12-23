@@ -207,3 +207,4 @@ address { font-style: normal; font-size: 1.1rem; margin-bottom: 14px; }
 .bar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .bar a:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
 @media (min-width: 960px) { .bar { display: none; } body { padding-bottom: 0; } }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}@media(max-width:345px){.top__in{gap:8px}.top__call{padding-inline:10px;font-size:.85rem}.mark__name{letter-spacing:.02em;font-size:.82rem}.mark{gap:7px}}}

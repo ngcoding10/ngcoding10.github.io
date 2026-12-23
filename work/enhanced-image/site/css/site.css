@@ -264,3 +264,4 @@ a:hover { color: var(--ink); }
   .band { padding: 92px 0; }
   .mark__word, .mark__mirror { font-size: 22px; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}.rows>div{flex-wrap:wrap}.rows dt{flex:1 1 12em}.rows dd{white-space:normal}}

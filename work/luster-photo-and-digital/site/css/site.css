@@ -457,3 +457,4 @@ address { margin: .5rem 0 1rem; font-style: normal; font-size: 1.1rem; line-heig
   .chart:not([open]) .chart__body { display: block; }
   .demo-banner { background: #fff; color: #000; border: 1px solid #000; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}.scan-table{overflow-x:auto}.prices--scan{font-size:.78rem}.prices--scan th,.prices--scan td{padding-inline:.2rem}@media(max-width:350px){.prices--scan{font-size:.66rem}}.cards>*,.trio__grid>*{min-width:0}.trio__card table{table-layout:auto;width:100%}.trio__card h2{overflow-wrap:anywhere}.visit__grid>*{min-width:0}.visit__grid a{overflow-wrap:anywhere}@media(max-width:345px){.pairs{grid-template-columns:1fr}}@media(max-width:360px){.card{padding-inline:12px}.card table{font-size:.8rem}.card th,.card td{padding-inline:.25rem}label span{flex-wrap:wrap;white-space:normal;min-width:0}}}

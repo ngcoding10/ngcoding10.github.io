@@ -524,3 +524,4 @@ body { padding-bottom: calc(63px + env(safe-area-inset-bottom)); }
 .entry__go { display: inline-flex; align-items: center; min-height: 40px; font-weight: 700; color: var(--awning); }
 .entry.is-out { opacity: 0.86; }
 .empty { padding: 26px 0; color: var(--muted); }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main a{overflow-wrap:anywhere}}

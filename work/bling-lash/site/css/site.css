@@ -189,3 +189,4 @@ h3 { font-size: 1.6rem; }
 
 .card__price--two { font-size: 1.45rem; line-height: 1.35; }
 @media (min-width: 600px) { .hero__kicker { letter-spacing: .3em; font-size: .74rem; } }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}.fam td,.fam thead th+th{padding-left:8px}.fam thead th{white-space:normal!important}@media(max-width:350px){.fam{padding-inline:12px}}}

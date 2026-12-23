@@ -564,3 +564,4 @@ details[open] > summary::after { content: "\2013"; }
 @media (min-width: 1200px) {
   .fl-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main *{min-width:0}}

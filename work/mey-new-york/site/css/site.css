@@ -472,3 +472,4 @@ strong, b { font-weight: 650; }
   .values { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   .terms > div { grid-template-columns: 240px minmax(0, 1fr); }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main *{min-width:0}main p,main li{overflow-wrap:anywhere}}

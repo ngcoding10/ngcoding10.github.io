@@ -566,3 +566,4 @@ p { margin: 0 0 1em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main a,main p{overflow-wrap:anywhere}@media(max-width:345px){main dd,main li b,main li span,main .price{white-space:normal!important}}main *{min-width:0}}

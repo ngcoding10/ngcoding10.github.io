@@ -212,3 +212,4 @@ section { padding: 64px 0; }
   .contact__in { grid-template-columns: 1fr 1.2fr; }
   .foot__in { grid-template-columns: 1fr auto; align-items: end; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main *{min-width:0}.online__list *{overflow-wrap:anywhere}}

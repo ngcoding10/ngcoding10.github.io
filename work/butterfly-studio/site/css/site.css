@@ -219,3 +219,4 @@ p { margin: 0 0 1em; }
 .more { justify-content: center; }
 .mark__name, .top__book { white-space: nowrap; }
 @media (max-width: 420px) { .mark__name { font-size: .86rem; letter-spacing: .2em; margin-right: -.2em; } .mark__by { font-size: .5rem; letter-spacing: .26em; } }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main *{min-width:0}@media(max-width:345px){h1{font-size:min(3.4rem,15.5vw)!important}h2{font-size:min(2.6rem,12vw)!important}h1,h2{overflow-wrap:anywhere}}}

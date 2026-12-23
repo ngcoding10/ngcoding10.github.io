@@ -474,3 +474,4 @@ input:focus-visible, textarea:focus-visible { outline-offset: 0; }
 .quickbar svg { width: 22px; height: 22px; }
 .quickbar a:focus-visible { outline-offset: -5px; box-shadow: none; }
 @media (min-width: 900px) { .quickbar { display: none; } }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}.sign__row{grid-template-columns:auto minmax(0,1fr)}.sign__name{font-size:calc((100vw - 124px)/8.6)}main,.sign{overflow-x:clip}}

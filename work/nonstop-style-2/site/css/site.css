@@ -240,3 +240,4 @@ section { padding: clamp(64px, 10vw, 120px) 0; }
 .lightbox img { max-height: 84vh; width: auto; margin: 0 auto; }
 .lightbox p { color: var(--paper); text-align: center; margin: .6rem 0 0; font-size: .9rem; }
 .lightbox__close { position: absolute; top: .4rem; right: .4rem; width: 44px; height: 44px; border: 0; background: var(--orange); color: var(--ink); font-size: 1.6rem; cursor: pointer; }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main *{min-width:0}.btn{white-space:normal;text-align:center}main p,main h3{overflow-wrap:anywhere}@media(max-width:360px){.consult{grid-template-columns:84px minmax(0,1fr);gap:1rem}.consult .btn{padding-inline:.8rem;white-space:normal!important}}}

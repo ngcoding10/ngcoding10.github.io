@@ -636,3 +636,4 @@ address { font-style: normal; }
   body { padding: 0; background: #fff; }
   .band { padding: 24px 0; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main a{overflow-wrap:anywhere}main *{min-width:0}@media(max-width:345px){main li *{overflow-wrap:anywhere}main h3{font-size:1.45rem;overflow-wrap:anywhere}}}

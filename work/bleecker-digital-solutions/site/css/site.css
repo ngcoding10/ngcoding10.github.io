@@ -590,3 +590,4 @@ h4 { font-size: 1.0625rem; letter-spacing: 0; }
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}@media(max-width:350px){.prices__body{padding-inline:8px}.pt{font-size:.84rem}.pt td,.pt thead th{padding-left:6px}}}

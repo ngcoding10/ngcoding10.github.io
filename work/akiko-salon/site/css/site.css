@@ -497,3 +497,4 @@ figure { margin: 0; }
   .quickbar svg { width: 21px; height: 21px; }
   .quickbar a:focus-visible { outline-color: #ff8fdc; outline-offset: -2px; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}.tiers__tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.tiers__tabs button{padding-inline:0}.tiers__tabs button span{white-space:normal;text-align:center;font-size:.8rem}.menu>*{min-width:0}@media(max-width:345px){.menu__title{font-size:1.7rem;overflow-wrap:anywhere}}}

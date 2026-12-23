@@ -182,3 +182,4 @@ p { margin: 0 0 1rem; }
 .bar a:focus-visible { outline-offset: -4px; outline-color: #fff; }
 .bar .bar__book { background: var(--red); }
 @media (min-width: 900px) { .bar { display: none; } }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}@media(max-width:345px){.top .btn,header .btn{padding-inline:10px;font-size:.8rem}header .wrap,header>div{gap:8px}}}

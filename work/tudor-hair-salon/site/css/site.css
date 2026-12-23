@@ -204,3 +204,4 @@ p { margin: 0 0 1em; }
 .quickbar a:first-child { background: var(--gold); color: var(--ink); font-weight: 500; }
 .quickbar a + a { border-left: 1px solid rgba(228, 213, 181, .2); }
 @media (min-width: 900px) { .quickbar { display: none; } }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main *{min-width:0}h1,h2,h3{overflow-wrap:anywhere}@media(max-width:345px){h1{font-size:9.6vw!important;letter-spacing:0!important}h2{font-size:8.6vw!important;letter-spacing:0!important}}}

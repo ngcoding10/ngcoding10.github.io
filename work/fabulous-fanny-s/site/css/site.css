@@ -170,3 +170,4 @@ blockquote cite { display: block; margin-top: 8px; font: 600 .85rem/1.3 var(--he
 .phonebar a:first-child { background: var(--lime); color: var(--ink); }
 .phonebar svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (min-width: 900px) { .phonebar { display: none; } body { padding-bottom: 0; } }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main *{min-width:0}.faq p{overflow-wrap:anywhere}main *,footer *{white-space:normal!important}main a,footer a{overflow-wrap:anywhere}}

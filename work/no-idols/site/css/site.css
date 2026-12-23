@@ -511,3 +511,4 @@ h3 { font-size: clamp(1.7rem, 5vw, 2.15rem); color: var(--text); }
 .lightbox__btn[hidden] { display: none; }
 @media (max-width: 640px) { .lightbox__prev, .lightbox__next { top: auto; bottom: 14px; transform: none; } .lightbox__inner { padding-bottom: 76px; } .lightbox img { max-height: calc(100dvh - 170px); } }
 html.lb-open { overflow: hidden; }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}.btn{white-space:normal;max-width:100%}@media(max-width:345px){.top .btn,.top a{padding-inline:8px}}main,section,footer{overflow-x:clip}.btn{white-space:normal!important}.signs__grid,.book__grid{grid-template-columns:minmax(0,1fr)}.sign__days,.sign h2{overflow-wrap:anywhere}.sign h2{font-size:2.3rem}@media(max-width:360px){.nav{gap:0 8px}.nav a{letter-spacing:.06em;font-size:.72rem;padding-inline:0!important}.sign{padding:1.4rem 1.1rem}}}

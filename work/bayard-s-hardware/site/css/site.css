@@ -558,3 +558,4 @@ input:focus-visible { outline-offset: 1px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main *{min-width:0}}

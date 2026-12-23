@@ -508,3 +508,4 @@ section[id], [id="menu"], [id="gift"] { scroll-margin-top: 84px; }
   .footer__demo { grid-column: auto; text-align: right; }
   .quickbar { display: none; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}.moments>*{min-width:0}.moments figcaption{letter-spacing:.06em;font-size:.875rem;overflow-wrap:anywhere}}

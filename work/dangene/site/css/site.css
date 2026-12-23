@@ -230,3 +230,4 @@ dd { margin: .15rem 0 0; color: var(--ink-2); }
   .phone-bar svg { width: 20px; height: 20px; }
   .phone-bar a:focus-visible { outline-offset: -4px; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}.hero__text h1{font-size:min(11.5vw,3rem);overflow-wrap:anywhere}main{overflow-x:clip}}

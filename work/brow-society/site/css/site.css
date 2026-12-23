@@ -725,3 +725,4 @@ p, li { overflow-wrap: break-word; }
 @media (min-width: 760px) { .contra { columns: 2; column-gap: 48px; } }
 .faq-sec .know-grid { margin-top: 18px; }
 .book-row--end { margin-top: 48px; }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}.insta .sec-head h2{font-size:clamp(28px,10.4vw,56px)}main p{overflow-wrap:anywhere}main,section,footer{overflow-x:clip}.studio-grid,.lists{grid-template-columns:minmax(0,1fr)}.studio__quote p,.studio a{overflow-wrap:anywhere}.lists>*{min-width:0}.lists .group__head,.lists h3{min-width:0;overflow-wrap:anywhere}@media(max-width:360px){.lists h3{font-size:2.1rem}.row .price{white-space:normal;text-align:right;min-width:0}}}

@@ -360,3 +360,4 @@ address { font-style: normal; }
   .visit__before { grid-column: auto; }
   .before { display: block; }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}@media(max-width:345px){.nav{flex-wrap:wrap;gap:0 12px}.nav a{letter-spacing:0;font-size:12.5px}}}

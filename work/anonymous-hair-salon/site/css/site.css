@@ -468,3 +468,4 @@ section[id], main[id] { scroll-margin-top: 12px; }
 @media (min-width: 1100px) {
   .products { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main *{min-width:0}}

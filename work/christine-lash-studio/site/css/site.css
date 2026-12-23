@@ -257,3 +257,4 @@ address { font-style: normal; font: 600 1.6rem/1.25 var(--display); color: var(-
 .stats b { display: block; font: 600 2.4rem/1 var(--display); color: var(--terra); margin-bottom: 6px; }
 .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .toc a { background: var(--paper); border: 1px solid var(--line); border-radius: 99px; padding: 8px 14px; text-decoration: none; font-size: .9rem; }
+/* fits every phone, 320 px and up (Dec 23, 2026) */ @media(max-width:480px){a[href^="mailto:"]{overflow-wrap:anywhere}main *{min-width:0}main a{overflow-wrap:anywhere}}
