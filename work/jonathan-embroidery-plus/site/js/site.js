@@ -1,0 +1,58 @@
+window.HOURS = [null,[["09:00","18:00"]],[["09:00","18:00"]],[["09:00","18:00"]],[["09:00","18:00"]],[["09:00","18:00"]],[["09:00","14:00"]]];
+(function () {
+  // Open now, in New York time
+  var H = window.HOURS, D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  function clock(t) { var p = t.split(':'), h = +p[0], m = p[1]; if (h % 24 === 0 && m === '00') return 'midnight'; return ((h + 11) % 12 + 1) + (m === '00' ? '' : ':' + m) + (h % 24 >= 12 ? ' PM' : ' AM'); }
+  function mins(t) { var p = t.split(':'); return p[0] * 60 + +p[1]; }
+  function paint() {
+    var ny = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+    var d = ny.getDay(), now = ny.getHours() * 60 + ny.getMinutes();
+    document.querySelectorAll('.hours tr[data-days]').forEach(function (r) { r.classList.toggle('today', r.dataset.days.indexOf(d) > -1); });
+    if (!H) return;
+    var t = H[d] || [], y = H[(d + 6) % 7] || [], state = 'closed', text = '', i, x;
+    for (i = 0; i < y.length; i++) if (mins(y[i][1]) > 1440 && now < mins(y[i][1]) - 1440) { state = 'open'; text = 'Open now, until ' + clock(y[i][1]); }
+    for (i = 0; i < t.length && !text; i++) { x = t[i]; if (now >= mins(x[0]) && now < mins(x[1])) { state = 'open'; text = 'Open now, until ' + clock(x[1]); } else if (now < mins(x[0])) text = 'Closed now, opens ' + (i ? 'again' : 'today') + ' at ' + clock(x[0]); }
+    for (i = 1; i < 8 && !text; i++) { var n = H[(d + i) % 7]; if (n) text = 'Closed now, opens ' + (i === 1 ? 'tomorrow' : D[(d + i) % 7]) + ' at ' + clock(n[0][0]); }
+    document.querySelectorAll('[data-open-status]').forEach(function (e) { e.setAttribute('data-open-status', state); var o = e.querySelector('[data-open-text]'); if (o) o.textContent = text; });
+  }
+  paint(); setInterval(paint, 60000);
+
+  document.querySelectorAll('[data-range]').forEach(function (r) { var o = r.parentNode.querySelector('output'); r.addEventListener('input', function () { o.textContent = r.value; }); });
+
+  // Request forms: write the customer's email or text for them
+  document.querySelectorAll('form.rq').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lines = []; Array.prototype.forEach.call(f.elements, function (x) { if (x.name && x.value) lines.push(x.name + ': ' + x.value); });
+      var body = encodeURIComponent(lines.join('\n'));
+      location.href = f.dataset.sms ? 'sms:' + f.dataset.sms + '?&body=' + body : 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent(f.dataset.subject) + '&body=' + body;
+    });
+  });
+})();
+
+(function(){function pick(root,sel,panes){var B=root.querySelectorAll(sel);B.forEach(function(b,i){b.addEventListener('click',function(){B.forEach(function(x){x.setAttribute('aria-pressed',x===b)});root.querySelectorAll(panes).forEach(function(p,k){p.hidden=k!==i})})})}
+document.querySelectorAll('[data-menu]').forEach(function(r){pick(r,'[data-tab]','.mn__p')});document.querySelectorAll('[data-chooser]').forEach(function(r){pick(r,'[data-c]','.ch__c')});
+document.querySelectorAll('[data-adder]').forEach(function(f){var I=f.querySelectorAll('input'),o=f.querySelector('[data-sum]');function up(){var a=0,b=0,p=false;I.forEach(function(x){if(x.checked){a+=+x.dataset.lo;b+=+x.dataset.hi;if('plus' in x.dataset)p=true}});var m=function(v){return '$'+v.toLocaleString('en-US')};o.textContent=!a?'Tick a service':a===b?m(a)+(p?' and up':''):m(a)+' to '+m(b)+(p?' and up':'')}I.forEach(function(x){x.addEventListener('change',function(){if(x.checked&&x.dataset.g)I.forEach(function(y){if(y!==x&&y.dataset.g===x.dataset.g)y.checked=false});up()})});up()});
+try{var n=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short'}).format(new Date());var k=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(n);document.querySelectorAll('[data-wd="'+k+'"]').forEach(function(l){l.classList.add('now')})}catch(e){}})();
+(function(){var c=document.querySelector('.hoop canvas');if(!c)return;var h=c.closest('.hero'),x=c.getContext('2d'),box=h.querySelector('#hw'),go=h.querySelector('.hmail'),say=h.querySelector('.hsay'),hd=h.querySelector('.hd'),A=[["stitch","Embroidery","Sewn straight into the cloth with thread, on a finished garment, a cut panel or plain fabric."],["chenille","Chenille","Looped yarn on felt, the raised look of a varsity letter. Made as a patch."],["stones","Rhinestone","Hotfix stones set to your own design. Loose stones are sold here too."],["print","Print","Screen print, DTF, DTG, vinyl or sublimation, picked to suit the garment."]],T=[["Cherry red","#d3203a","#ff6b7d","#8e0f25"],["Gold","#e8a915","#ffd968","#a06d00"],["Sky blue","#4a9be0","#a5d6ff","#1f639f"],["Kelly green","#1f9a57","#6cd99a","#0d5c31"],["Cream","#efe6cf","#ffffff","#b9ab86"],["Pink","#f07fae","#ffc4db","#b0416f"]],CL=["#22305f","#141e47"],way=0,th=0,W=900,H=720,still=matchMedia('(prefers-reduced-motion:reduce)').matches,raf,last='';c.width=W;c.height=H;
+function mk(){var k=document.createElement('canvas');k.width=W;k.height=H;return k}function rnd(s){return function(){s=(s*16807)%2147483647;return s/2147483647}}
+var cloth=mk();(function(){var g=cloth.getContext('2d'),r=rnd(7),i;g.fillStyle=CL[0];g.fillRect(0,0,W,H);g.lineWidth=1.6;for(i=-H;i<W;i+=5){g.strokeStyle='rgba(255,255,255,'+(.05+r()*.07)+')';g.beginPath();g.moveTo(i,0);g.lineTo(i+H,H);g.stroke();g.strokeStyle='rgba(0,0,0,'+(.1+r()*.14)+')';g.beginPath();g.moveTo(i+2.5,0);g.lineTo(i+H+2.5,H);g.stroke()}for(i=0;i<9000;i++){g.fillStyle=r()>.5?'rgba(255,255,255,.05)':'rgba(0,0,0,.09)';g.fillRect(r()*W,r()*H,1+r()*5,1.4)}var q=g.createRadialGradient(W*.42,H*.36,60,W/2,H/2,W*.66);q.addColorStop(0,'rgba(255,255,255,.12)');q.addColorStop(.6,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.42)');g.fillStyle=q;g.fillRect(0,0,W,H)})();
+var S={};function fit(w){var g=x,s=280;g.font=s+'px "Alfa Slab One"';var m=g.measureText(w).width;s=Math.min(s,s*690/m);return s}
+function put(g,w,f){g.save();g.font=S.s+'px "Alfa Slab One"';g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';g.translate(W/2,H/2+S.s*.36+30);g.rotate(-.045);f(g);g.restore()}
+function mask(w,st){var m=mk(),g=m.getContext('2d');put(g,w,function(g){g.fillStyle='#000';if(st>=0)g.fillText(w,0,0);if(st>0){g.lineWidth=st;g.strokeText(w,0,0)}if(st<0){g.fillText(w,0,0);g.globalCompositeOperation='destination-out';g.lineWidth=-st;g.strokeText(w,0,0)}});return m}
+function cut(l,m){var g=l.getContext('2d');g.globalCompositeOperation='destination-in';g.drawImage(m,0,0);g.globalCompositeOperation='source-over'}
+function bevel(l,m,k){var inv=mk(),g=inv.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);g.globalCompositeOperation='destination-out';g.drawImage(m,0,0);g=l.getContext('2d');g.globalCompositeOperation='source-atop';g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=k*2;g.shadowOffsetX=-k;g.shadowOffsetY=-k;g.drawImage(inv,0,0);g.shadowColor='rgba(255,255,255,.5)';g.shadowOffsetX=k*.8;g.shadowOffsetY=k*.8;g.drawImage(inv,0,0);g.shadowColor='transparent';g.globalCompositeOperation='source-over'}
+function shade(g,l,b,dx,dy,a){g.save();g.shadowColor='rgba(0,0,0,'+a+')';g.shadowBlur=b;g.shadowOffsetX=dx;g.shadowOffsetY=dy;g.drawImage(l,0,0);g.restore()}
+function art(w){S.s=fit(w);var o=mk(),g=o.getContext('2d'),t=T[th],r=rnd(41),k=A[way][0],m,l,q,i,j;
+if(k==='stitch'){m=mask(w,0);l=mk();q=l.getContext('2d');q.fillStyle=t[1];q.fillRect(0,0,W,H);q.save();q.translate(W/2,H/2);q.rotate(-.32);for(i=-H;i<H;i+=2.6){for(j=-W+r()*60;j<W;){var n=46+r()*34;q.strokeStyle=r()>.5?t[2]:t[3];q.globalAlpha=.25+r()*.55;q.lineWidth=1.5;q.beginPath();q.moveTo(j,i);q.lineTo(j+n-3,i+(r()-.5)*1.5);q.stroke();j+=n}}q.restore();q.globalAlpha=1;cut(l,m);bevel(l,m,5);shade(g,l,9,4,6,.55);
+ put(g,w,function(g){g.lineCap='butt';g.lineWidth=13;g.strokeStyle='rgba(0,0,0,.4)';g.save();g.translate(3,4);g.strokeText(w,0,0);g.restore();g.strokeStyle=t[3];g.strokeText(w,0,0);g.setLineDash([2.1,1.5]);g.lineWidth=12;g.strokeStyle=t[2];g.strokeText(w,0,0);g.setLineDash([]);g.globalAlpha=.32;g.lineWidth=4;g.strokeStyle='#fff';g.translate(-1.5,-2);g.strokeText(w,0,0)})}
+if(k==='chenille'){m=mask(w,34);l=mk();q=l.getContext('2d');q.fillStyle='#f6f0e0';q.fillRect(0,0,W,H);for(i=0;i<26000;i++){q.fillStyle=r()>.5?'rgba(255,255,255,.6)':'rgba(120,100,60,.16)';q.fillRect(r()*W,r()*H,2.4,1.3)}cut(l,m);bevel(l,m,3);shade(g,l,14,6,9,.6);m=mask(w,3);l=mk();q=l.getContext('2d');q.fillStyle=t[3];q.fillRect(0,0,W,H);q.lineWidth=2.1;for(i=0;i<20500;i++){var a=r()*6.3,px=88+r()*724,py=H/2-150+r()*330,R=3+r()*3.2;q.strokeStyle=r()>.62?t[2]:r()>.4?t[1]:t[3];q.globalAlpha=.9;q.beginPath();q.arc(px,py,R,a,a+3.9);q.stroke()}q.globalAlpha=1;cut(l,m);bevel(l,m,9);shade(g,l,4,2,3,.4)}
+if(k==='stones'){m=mask(w,2);var D=m.getContext('2d').getImageData(0,0,W,H).data,z=Math.max(9.4,S.s*.052),row=0;for(j=60;j<H-60;j+=z*.88,row++)for(i=60+(row%2)*z/2;i<W-60;i+=z){var ok=1,e=z*.4;[[0,0],[-e,0],[e,0],[0,-e],[0,e]].forEach(function(p){if(D[((Math.round(j+p[1])*W+Math.round(i+p[0]))*4)+3]<130)ok=0});if(!ok)continue;var rr=z*.47;g.fillStyle='rgba(0,0,0,.5)';g.beginPath();g.arc(i+1.6,j+2.2,rr,0,7);g.fill();g.fillStyle=t[1];g.beginPath();g.arc(i,j,rr,0,7);g.fill();for(var f=0;f<6;f++){g.fillStyle=[t[2],'#ffffff',t[3],t[1],t[3],t[2]][(f+Math.floor(r()*6))%6];g.globalAlpha=.75;g.beginPath();g.moveTo(i,j);g.arc(i,j,rr,f*1.047,f*1.047+1.047);g.fill()}g.globalAlpha=1;g.fillStyle=r()>.55?'#fff':t[2];g.beginPath();g.arc(i,j,rr*.5,0,7);g.fill();if(r()>.93){g.strokeStyle='#fff';g.lineWidth=1.6;g.beginPath();g.moveTo(i-z,j);g.lineTo(i+z,j);g.moveTo(i,j-z);g.lineTo(i,j+z);g.stroke()}}}
+if(k==='print'){l=mk();q=l.getContext('2d');put(q,w,function(q){q.lineWidth=30;q.strokeStyle='#fbf7ea';q.strokeText(w,0,0);for(var s=16;s>0;s--){q.fillStyle=t[3];q.fillText(w,s*.8,s*.8)}q.fillStyle=t[1];q.fillText(w,0,0)});q.globalCompositeOperation='destination-out';for(i=0;i<5200;i++){q.globalAlpha=.25+r()*.4;q.fillRect(r()*W,r()*H,1.5+r()*2,1.2)}q.globalAlpha=.1;for(i=-H;i<W;i+=5){q.lineWidth=1.2;q.beginPath();q.moveTo(i,0);q.lineTo(i+H,H);q.stroke()}g.drawImage(l,0,0)}
+return o}
+function show(o,u){x.drawImage(cloth,0,0);if(!o)return;if(u>=1){x.drawImage(o,0,0);return}var e=100+700*u;x.save();x.beginPath();x.rect(0,0,e,H);x.clip();x.drawImage(o,0,0);x.restore()}
+function place(u){h.querySelector('.hoop').style.setProperty('--u',u)}
+function run(){var w=(box.value||'').trim()||box.placeholder;var o=art(w),t0=performance.now();cancelAnimationFrame(raf);h.style.setProperty('--th',T[th][1]);say.innerHTML=A[way][2];go.href='mailto:jeplus@verizon.net?subject='+encodeURIComponent('Quote for: '+w)+'&body='+encodeURIComponent('Words or logo: '+w+'\nHow: '+A[way][1]+'\nColor: '+T[th][0]+'\nGarment type: \nHow many: \nSize of the design: \nNeeded by: \n\n(I will attach my artwork.)');
+if(still){show(o,1);place(1);return}(function f(ts){var u=Math.min(1,(ts-t0)/(A[way][0]==='stitch'?1500:700));show(o,u);place(u);hd.classList.toggle('sew',u<1&&A[way][0]==='stitch');if(u<1)raf=requestAnimationFrame(f)})(t0)}
+var tm;box.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,260)});h.querySelectorAll('[data-a]').forEach(function(b){b.addEventListener('click',function(){way=+b.dataset.a;h.querySelectorAll('[data-a]').forEach(function(q){q.setAttribute('aria-pressed',q===b)});run()})});h.querySelectorAll('[data-t]').forEach(function(b){b.addEventListener('click',function(){th=+b.dataset.t;h.querySelectorAll('[data-t]').forEach(function(q){q.setAttribute('aria-pressed',q===b)});run()})});
+show();document.fonts.load('80px "Alfa Slab One"').then(run,run)})();
