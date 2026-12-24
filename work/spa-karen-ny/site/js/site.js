@@ -1,0 +1,46 @@
+window.HOURS = [[["10:00","19:00"]],[["10:00","21:00"]],[["10:00","21:00"]],[["10:00","21:00"]],[["10:00","21:00"]],[["10:00","21:00"]],[["10:00","19:00"]]];
+(function () {
+  // Open now, in New York time
+  var H = window.HOURS, D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  function clock(t) { var p = t.split(':'), h = +p[0], m = p[1]; if (h % 24 === 0 && m === '00') return 'midnight'; return ((h + 11) % 12 + 1) + (m === '00' ? '' : ':' + m) + (h % 24 >= 12 ? ' PM' : ' AM'); }
+  function mins(t) { var p = t.split(':'); return p[0] * 60 + +p[1]; }
+  function paint() {
+    var ny = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+    var d = ny.getDay(), now = ny.getHours() * 60 + ny.getMinutes();
+    document.querySelectorAll('.hours tr[data-days]').forEach(function (r) { r.classList.toggle('today', r.dataset.days.indexOf(d) > -1); });
+    if (!H) return;
+    var t = H[d] || [], y = H[(d + 6) % 7] || [], state = 'closed', text = '', i, x;
+    for (i = 0; i < y.length; i++) if (mins(y[i][1]) > 1440 && now < mins(y[i][1]) - 1440) { state = 'open'; text = 'Open now, until ' + clock(y[i][1]); }
+    for (i = 0; i < t.length && !text; i++) { x = t[i]; if (now >= mins(x[0]) && now < mins(x[1])) { state = 'open'; text = 'Open now, until ' + clock(x[1]); } else if (now < mins(x[0])) text = 'Closed now, opens ' + (i ? 'again' : 'today') + ' at ' + clock(x[0]); }
+    for (i = 1; i < 8 && !text; i++) { var n = H[(d + i) % 7]; if (n) text = 'Closed now, opens ' + (i === 1 ? 'tomorrow' : D[(d + i) % 7]) + ' at ' + clock(n[0][0]); }
+    document.querySelectorAll('[data-open-status]').forEach(function (e) { e.setAttribute('data-open-status', state); var o = e.querySelector('[data-open-text]'); if (o) o.textContent = text; });
+  }
+  paint(); setInterval(paint, 60000);
+
+  document.querySelectorAll('[data-range]').forEach(function (r) { var o = r.parentNode.querySelector('output'); r.addEventListener('input', function () { o.textContent = r.value; }); });
+
+  // Request forms: write the customer's email or text for them
+  document.querySelectorAll('form.rq').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lines = []; Array.prototype.forEach.call(f.elements, function (x) { if (x.name && x.value) lines.push(x.name + ': ' + x.value); });
+      var body = encodeURIComponent(lines.join('\n'));
+      location.href = f.dataset.sms ? 'sms:' + f.dataset.sms + '?&body=' + body : 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent(f.dataset.subject) + '&body=' + body;
+    });
+  });
+})();
+
+(function(){function pick(root,sel,panes){var B=root.querySelectorAll(sel);B.forEach(function(b,i){b.addEventListener('click',function(){B.forEach(function(x){x.setAttribute('aria-pressed',x===b)});root.querySelectorAll(panes).forEach(function(p,k){p.hidden=k!==i})})})}
+document.querySelectorAll('[data-menu]').forEach(function(r){pick(r,'[data-tab]','.mn__p')});document.querySelectorAll('[data-chooser]').forEach(function(r){pick(r,'[data-c]','.ch__c')});
+document.querySelectorAll('[data-adder]').forEach(function(f){var I=f.querySelectorAll('input'),o=f.querySelector('[data-sum]');function up(){var a=0,b=0,p=false;I.forEach(function(x){if(x.checked){a+=+x.dataset.lo;b+=+x.dataset.hi;if('plus' in x.dataset)p=true}});var m=function(v){return '$'+v.toLocaleString('en-US')};o.textContent=!a?'Tick a service':a===b?m(a)+(p?' and up':''):m(a)+' to '+m(b)+(p?' and up':'')}I.forEach(function(x){x.addEventListener('change',function(){if(x.checked&&x.dataset.g)I.forEach(function(y){if(y!==x&&y.dataset.g===x.dataset.g)y.checked=false});up()})});up()});
+try{var n=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short'}).format(new Date());var k=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(n);document.querySelectorAll('[data-wd="'+k+'"]').forEach(function(l){l.classList.add('now')})}catch(e){}})();
+(function(){var S=[{"r":[0.399,0.404,0.47,0.58,0.74,0.96],"h":0.2},{"r":[0.604,0.545,0.536,0.597,0.74,0.96],"h":0.24},{"r":[0.854,0.78,0.727,0.722,0.793,0.964],"h":0.48},{"r":[0.997,0.968,0.923,0.887,0.893,0.978],"h":0.72},{"r":[1,1,1,0.994,0.98,0.993],"h":0.96},{"r":[1,1,1,1,1,1],"h":1}],b=document.querySelectorAll('[data-b]'),g=document.querySelectorAll('[data-ring]'),h=document.querySelector('[data-heart]'),sh=document.querySelector('.fl .sh');
+b.forEach(function(x){x.addEventListener('click',function(){var i=+x.dataset.b;b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});document.querySelectorAll('[data-r]').forEach(function(u){u.hidden=+u.dataset.r!==i});g.forEach(function(e,k){e.style.transform='scale('+S[i].r[k]+')'});h.style.transform='scale('+S[i].h+')';sh.style.transform='scale('+S[i].r[0]+')'})})})();
+(function(){var JA={"Menu":"メニュー","The name":"名前の由来","Ask for a time":"ご予約","Visit":"アクセス","Text":"SMS","Call":"電話","Text for a time":"SMSで予約","A facial for the skin you have":"今のお肌に合わせる フェイシャル","At Spa Karen a Japanese esthetician looks at your skin first, then picks the treatment. By appointment on West 44th Street.":"日本人エステティシャンがまずお肌の状態を見て、お手入れを選びます。ミッドタウン44丁目、完全予約制です。","How long do you have?":"お時間はどのくらいですか？","Petite facial":"プチフェイシャル","Karen signature facial":"かれんシグネチャーフェイシャル","Men’s facial":"メンズフェイシャル","Customized facial":"カスタムフェイシャル","Deep pore cleansing":"毛穴ディープクレンジング","Back treatment":"背中のトリートメント","Sensitive skin facial":"敏感肌フェイシャル","Detox stress release":"デトックス・ストレスリリース","Acne facial":"アクネフェイシャル","Vitamin C antioxidant":"ビタミンCフェイシャル","Brightening facial":"ブライトニングフェイシャル","MC lifting facial":"MCリフティングフェイシャル","Age-smart facial":"エイジスマートフェイシャル","Teen facial":"ティーンフェイシャル","Bridal course":"ブライダルコース","Microdermabrasion":"マイクロダーマブレーション","Peeling, age care":"ピーリング（エイジングケア）","Peeling, acne care":"ピーリング（アクネケア）","from $125":"$125から","Ask":"ご相談","Planned with you":"ご相談のうえ決めます","30 minutes":"30分","60 minutes":"60分","70 minutes":"70分","80 minutes":"80分","90 minutes":"90分","100 minutes":"100分","The whole menu":"メニューと料金","Not sure which one? Say so when you text and get help choosing.":"迷ったら、SMSでお気軽にご相談ください。","Facials":"フェイシャル","Made for someone":"お一人おひとりに","Peels, back and more":"ピーリング・背中ほか","Karen is a Japanese word":"「可憐」という名前","It means pretty and lovely, the way a single small flower is. That is where the spa’s name comes from.":"一輪の小さな花のような愛らしさ。スパの名前は「可憐」という言葉から付けました。","Skin changes with the season, with stress, with sleep and with age, so a visit starts with a talk and a look at how yours is doing that day.":"お肌は季節やストレス、睡眠、年齢で変わります。だから毎回、お話を伺い、その日のお肌を見るところから始めます。","In Japanese":"漢字で","Spoken here":"対応言語","Japanese and English":"日本語・英語","Visits are by appointment only.":"完全予約制です。","Treatment":"メニュー","Help me choose":"相談して決めたい","Day":"ご希望日","Time of day":"時間帯","Morning":"午前","Afternoon":"午後","Evening":"夕方以降","Your name":"お名前","Write my text":"SMSを作成","Opens your messages with this filled in. You press send.":"メッセージ画面が開きます。送信はご自身で押してください。","Step inside Spa Karen":"スパの中を見る","A short filmed walkthrough goes here, so people can see the place before they come. It gets filmed in person, at a quiet hour.":"ここに店内を歩いて撮った短い動画が入ります。初めての方も、来る前に雰囲気がわかります。","Upstairs on West 44th":"44丁目のビルの中","Directions":"地図を開く","Hours":"営業時間","By appointment only.":"完全予約制"},DAY={Sunday:'日曜',Monday:'月曜',Tuesday:'火曜',Wednesday:'水曜',Thursday:'木曜',Friday:'金曜',Saturday:'土曜'},L=document.querySelectorAll('.lang [data-l]'),N=[],ja=false,o=document.querySelector('[data-open-text]'),en=o?o.textContent:'';
+function hr(t){if(t==='midnight')return '24時';var m=t.match(/(\d+)(?::(\d+))? (AM|PM)/);if(!m)return t;var h=+m[1]%12+(m[3]==='PM'?12:0);return h+'時'+(m[2]?m[2]+'分':'')}
+function rg(s){return s.split(', ').map(function(p){return p.split(' to ').map(hr).join('～')}).join('、')}
+function days(s){return s.replace(/ to /,'から').replace(/ and /,'・').replace(/[A-Z][a-z]+day/g,function(x){return DAY[x]||x})}
+function st(){if(!o)return;var t=en,m;if(m=t.match(/^Open now, until (.+)$/))t='営業中（'+hr(m[1])+'まで）';else if(m=t.match(/^Closed now, opens (today|again|tomorrow|[A-Z][a-z]+day) at (.+)$/))t='営業時間外（'+({today:'本日',again:'本日',tomorrow:'明日'}[m[1]]||DAY[m[1]])+hr(m[2])+'から）';o.textContent=t}
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;while(n=w.nextNode()){var p=n.parentElement;if(!p||p.closest('script,style,svg,.lang,.demo-bar,[data-open-text]'))continue;var t=n.nodeValue.trim();if(!t)continue;if(JA[t])N.push([n,n.nodeValue,n.nodeValue.replace(t,JA[t])]);else if(p.closest('.hours th'))N.push([n,n.nodeValue,days(t)]);else if(p.closest('.hours td'))N.push([n,n.nodeValue,rg(t)]);else if(p.matches('[data-min]'))N.push([n,n.nodeValue,'分'])}
+function go(k){if(ja===k)return;ja=k;document.documentElement.lang=ja?'ja':'en';L.forEach(function(x){x.setAttribute('aria-pressed',(x.dataset.l==='ja')===ja)});N.forEach(function(q){q[0].nodeValue=ja?q[2]:q[1]});if(o){if(ja){en=o.textContent;st()}else o.textContent=en}}
+L.forEach(function(x){x.addEventListener('click',function(){go(x.dataset.l==='ja')})});if(o)new MutationObserver(function(){if(ja&&/^(Open|Closed)/.test(o.textContent)){en=o.textContent;st()}}).observe(o,{childList:true,characterData:true,subtree:true});if(/^ja/.test(navigator.language||''))go(true)})();
