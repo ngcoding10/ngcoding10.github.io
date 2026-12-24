@@ -1,0 +1,36 @@
+window.HOURS = [[["08:00","21:00"]],[["09:00","21:30"]],[["09:00","21:30"]],[["09:00","21:30"]],[["09:00","21:30"]],[["09:00","21:30"]],[["09:00","21:30"]]];
+(function () {
+  // Open now, in New York time
+  var H = window.HOURS, D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  function clock(t) { var p = t.split(':'), h = +p[0], m = p[1]; if (h % 24 === 0 && m === '00') return 'midnight'; return ((h + 11) % 12 + 1) + (m === '00' ? '' : ':' + m) + (h % 24 >= 12 ? ' PM' : ' AM'); }
+  function mins(t) { var p = t.split(':'); return p[0] * 60 + +p[1]; }
+  function paint() {
+    var ny = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+    var d = ny.getDay(), now = ny.getHours() * 60 + ny.getMinutes();
+    document.querySelectorAll('.hours tr[data-days]').forEach(function (r) { r.classList.toggle('today', r.dataset.days.indexOf(d) > -1); });
+    if (!H) return;
+    var t = H[d] || [], y = H[(d + 6) % 7] || [], state = 'closed', text = '', i, x;
+    for (i = 0; i < y.length; i++) if (mins(y[i][1]) > 1440 && now < mins(y[i][1]) - 1440) { state = 'open'; text = 'Open now, until ' + clock(y[i][1]); }
+    for (i = 0; i < t.length && !text; i++) { x = t[i]; if (now >= mins(x[0]) && now < mins(x[1])) { state = 'open'; text = 'Open now, until ' + clock(x[1]); } else if (now < mins(x[0])) text = 'Closed now, opens ' + (i ? 'again' : 'today') + ' at ' + clock(x[0]); }
+    for (i = 1; i < 8 && !text; i++) { var n = H[(d + i) % 7]; if (n) text = 'Closed now, opens ' + (i === 1 ? 'tomorrow' : D[(d + i) % 7]) + ' at ' + clock(n[0][0]); }
+    document.querySelectorAll('[data-open-status]').forEach(function (e) { e.setAttribute('data-open-status', state); var o = e.querySelector('[data-open-text]'); if (o) o.textContent = text; });
+  }
+  paint(); setInterval(paint, 60000);
+
+  document.querySelectorAll('[data-range]').forEach(function (r) { var o = r.parentNode.querySelector('output'); r.addEventListener('input', function () { o.textContent = r.value; }); });
+
+  // Request forms: write the customer's email or text for them
+  document.querySelectorAll('form.rq').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lines = []; Array.prototype.forEach.call(f.elements, function (x) { if (x.name && x.value) lines.push(x.name + ': ' + x.value); });
+      var body = encodeURIComponent(lines.join('\n'));
+      location.href = f.dataset.sms ? 'sms:' + f.dataset.sms + '?&body=' + body : 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent(f.dataset.subject) + '&body=' + body;
+    });
+  });
+})();
+
+(function(){var n=document.querySelector('[data-bk-n]'),t=document.querySelector('[data-bk-t]'),b=[].slice.call(document.querySelectorAll('[data-bk]'));function hit(x){b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});n.textContent=x.dataset.name;t.textContent=x.dataset.bk}b.forEach(function(x){x.addEventListener('click',function(){hit(x)})});
+var s=document.querySelectorAll('[data-season]');function sea(k){s.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.season===k)});document.querySelectorAll('[data-set]').forEach(function(x){x.hidden=x.dataset.set!==k});hit(document.querySelector('[data-set="'+k+'"] [data-bk]'))}s.forEach(function(x){x.addEventListener('click',function(){sea(x.dataset.season)})});if(s.length){var m=new Date().getMonth();sea(['winter','winter','spring','spring','spring','summer','summer','summer','fall','fall','fall','winter'][m])}else if(b[0])hit(b[0]);
+document.querySelectorAll('[data-pu]').forEach(function(x){x.addEventListener('click',function(){var k=x.dataset.pu,i=x.dataset.i;document.querySelectorAll('[data-pu="'+k+'"]').forEach(function(y){y.setAttribute('aria-pressed',y===x)});(k==='p'?['p']:['f','b']).forEach(function(q){document.querySelectorAll('[data-pu-'+q+']').forEach(function(y){y.toggleAttribute('hidden',y.getAttribute('data-pu-'+q)!==i)})})})})})();
+(function(){var O=[{"h":"https://www.valentinasflowershopny.com/love-romance/cat1000019","w":[["I saw these and thought of you. That happens a lot.","Still you. Always you.","No reason. I just love you."],["Las vi y pensé en ti. Me pasa mucho.","Sigues siendo tú. Siempre tú.","Sin motivo. Es que te quiero."]],"c":"--fa:#c51a2b;--fb:#f0626a;--fd1:#5f0614"},{"h":"https://www.valentinasflowershopny.com/birthday/cat1000017","w":[["Another year, and you make it look easy. Happy birthday.","Today the flowers work for you.","Happy birthday. Save me some cake."],["Un año más y ni se te nota. ¡Feliz cumpleaños!","Hoy las flores trabajan para ti.","Feliz cumpleaños. Guárdame pastel."]],"c":"--fa:#dd2476;--fb:#ff83b5;--fd1:#7d0a45"},{"h":"https://www.valentinasflowershopny.com/get-well/cat1000018","w":[["Rest. We’ve got everything else.","Get well soon. It’s too quiet without you.","Something to look at until you’re back."],["Descansa. De lo demás nos encargamos.","Que te mejores pronto. Hace falta tu ruido.","Para que tengas algo bonito que mirar."]],"c":"--fa:#f7cb35;--fb:#fff0a1;--fd1:#bd7c0c"},{"h":"https://www.valentinasflowershopny.com/thank-you/cat1080019","w":[["You didn’t have to. I’m so glad you did.","Thank you. I won’t forget it.","For everything, and for the little things too."],["No tenías que hacerlo. Qué bueno que lo hiciste.","Gracias. No se me olvida.","Por todo, y también por lo pequeño."]],"c":"--fa:#f08a24;--fb:#ffc377;--fd1:#a8420b"},{"h":"https://www.valentinasflowershopny.com/new-baby/cat1080021","w":[["Welcome, little one. We’ve been waiting for you.","Ten fingers, ten toes, one very happy family.","Sleep when you can. Call us when you can’t."],["Bienvenido, chiquito. Te estábamos esperando.","Diez deditos y una familia feliz.","Duerman cuando puedan. Y si no, llámennos."]],"c":"--fa:#ee8fb0;--fb:#ffc9dc;--fd1:#b02d68"},{"h":"https://www.valentinasflowershopny.com/sympathy/cat1000009","w":[["There are no right words. We’re here.","With all our love, today and after today.","Remembering with you."],["No hay palabras. Aquí estamos.","Con todo nuestro cariño, hoy y después.","Recordamos contigo."]],"c":"--fa:#fbf7ee;--fb:#ffffff;--fd1:#b9b48e"}],c=document.querySelector('[data-cd]'),q=function(s){return c.querySelector(s)},o=0,k=0,l=0;function d(){q('[data-cd-w]').textContent=O[o].w[l][k];q('[data-cd-go]').href=O[o].h;c.setAttribute('style',O[o].c);q('[data-cd-lang]').textContent=l?'In English':'En español';q('[data-cd-copy]').textContent='Copy it';q('[data-cd-w]').lang=l?'es':'en'}c.querySelectorAll('[data-cd-o]').forEach(function(b,i){b.addEventListener('click',function(){o=i;k=0;c.querySelectorAll('[data-cd-o]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});d()})});q('[data-cd-next]').addEventListener('click',function(){k=(k+1)%3;d()});q('[data-cd-lang]').addEventListener('click',function(){l=1-l;d()});q('[data-cd-copy]').addEventListener('click',function(){var t=q('[data-cd-w]').textContent,b=q('[data-cd-copy]');function ok(){b.textContent='Copied'}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,function(){});else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}})})();
