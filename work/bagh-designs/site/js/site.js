@@ -1,0 +1,89 @@
+window.HOURS = [null,[["10:00","17:00"]],[["10:00","17:00"]],[["10:00","17:00"]],[["10:00","17:00"]],[["10:00","17:00"]],null];
+(function () {
+  // Open now, in New York time
+  var H = window.HOURS, D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  function clock(t) { var p = t.split(':'), h = +p[0], m = p[1]; if (h % 24 === 0 && m === '00') return 'midnight'; return ((h + 11) % 12 + 1) + (m === '00' ? '' : ':' + m) + (h % 24 >= 12 ? ' PM' : ' AM'); }
+  function mins(t) { var p = t.split(':'); return p[0] * 60 + +p[1]; }
+  function paint() {
+    var ny = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+    var d = ny.getDay(), now = ny.getHours() * 60 + ny.getMinutes();
+    document.querySelectorAll('.hours tr[data-days]').forEach(function (r) { r.classList.toggle('today', r.dataset.days.indexOf(d) > -1); });
+    if (!H) return;
+    var t = H[d] || [], y = H[(d + 6) % 7] || [], state = 'closed', text = '', i, x;
+    for (i = 0; i < y.length; i++) if (mins(y[i][1]) > 1440 && now < mins(y[i][1]) - 1440) { state = 'open'; text = 'Open now, until ' + clock(y[i][1]); }
+    for (i = 0; i < t.length && !text; i++) { x = t[i]; if (now >= mins(x[0]) && now < mins(x[1])) { state = 'open'; text = 'Open now, until ' + clock(x[1]); } else if (now < mins(x[0])) text = 'Closed now, opens ' + (i ? 'again' : 'today') + ' at ' + clock(x[0]); }
+    for (i = 1; i < 8 && !text; i++) { var n = H[(d + i) % 7]; if (n) text = 'Closed now, opens ' + (i === 1 ? 'tomorrow' : D[(d + i) % 7]) + ' at ' + clock(n[0][0]); }
+    document.querySelectorAll('[data-open-status]').forEach(function (e) { e.setAttribute('data-open-status', state); var o = e.querySelector('[data-open-text]'); if (o) o.textContent = text; });
+  }
+  paint(); setInterval(paint, 60000);
+
+  document.querySelectorAll('[data-range]').forEach(function (r) { var o = r.parentNode.querySelector('output'); r.addEventListener('input', function () { o.textContent = r.value; }); });
+
+  // Request forms: write the customer's email or text for them
+  document.querySelectorAll('form.rq').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lines = []; Array.prototype.forEach.call(f.elements, function (x) { if (x.name && x.value) lines.push(x.name + ': ' + x.value); });
+      var body = encodeURIComponent(lines.join('\n'));
+      location.href = f.dataset.sms ? 'sms:' + f.dataset.sms + '?&body=' + body : 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent(f.dataset.subject) + '&body=' + body;
+    });
+  });
+})();
+
+(function(){function pick(root,sel,panes){var B=root.querySelectorAll(sel);B.forEach(function(b,i){b.addEventListener('click',function(){B.forEach(function(x){x.setAttribute('aria-pressed',x===b)});root.querySelectorAll(panes).forEach(function(p,k){p.hidden=k!==i})})})}
+document.querySelectorAll('[data-menu]').forEach(function(r){pick(r,'[data-tab]','.mn__p')});document.querySelectorAll('[data-chooser]').forEach(function(r){pick(r,'[data-c]','.ch__c')});
+document.querySelectorAll('[data-adder]').forEach(function(f){var I=f.querySelectorAll('input'),o=f.querySelector('[data-sum]');function up(){var a=0,b=0,p=false;I.forEach(function(x){if(x.checked){a+=+x.dataset.lo;b+=+x.dataset.hi;if('plus' in x.dataset)p=true}});var m=function(v){return '$'+v.toLocaleString('en-US')};o.textContent=!a?'Tick a service':a===b?m(a)+(p?' and up':''):m(a)+' to '+m(b)+(p?' and up':'')}I.forEach(function(x){x.addEventListener('change',function(){if(x.checked&&x.dataset.g)I.forEach(function(y){if(y!==x&&y.dataset.g===x.dataset.g)y.checked=false});up()})});up()});
+try{var n=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short'}).format(new Date());var k=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(n);document.querySelectorAll('[data-wd="'+k+'"]').forEach(function(l){l.classList.add('now')})}catch(e){}})();
+(function(){var h=document.querySelector('[data-sheet]');if(!h)return;var T={"yellow":["#6b430c","#c78a22","#f0c45c","#fff6d2"],"white":["#4a535b","#98a3ab","#d3dade","#ffffff"],"rose":["#733624","#c57a5b","#eeb398","#fff0e6"],"s":{"diamond":["#56656f","#a9b8c1","#e3ecf0","#ffffff"],"yellow":["#7a4a02","#dfa615","#ffdf5e","#fffbdc"],"red":["#43040f","#a30f27","#e2475a","#ffe0e0"],"sea":["#06393f","#1d8389","#74cdca","#efffff"]}};function stone(cut, r, c, k) {
+  const n = (v) => +v.toFixed(1); k = k || 1; const mixc = (a, b, t) => { const h = (s, i) => parseInt(s.slice(1 + i * 2, 3 + i * 2), 16); return '#' + [0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * t).toString(16).padStart(2, '0')).join(''); };
+  const ramp = (t) => { t = Math.max(0, Math.min(1, t)) * 3; const i = Math.min(2, Math.floor(t)); return mixc(c[i], c[i + 1], t - i); };
+  const poly = (p, t, o) => `<path d="M${p.map((q) => n(q[0]) + ' ' + n(q[1])).join('L')}Z" fill="${ramp(t)}"${o ? ` opacity="${o}"` : ''} stroke="${ramp(t - .12)}" stroke-width="${n(r * .008)}"/>`;
+  const lit = (x, y) => .5 - .5 * (x + y) / (Math.hypot(x, y) * 1.4143 || 1);
+  if (cut === 'emerald') { const w = r, h = r * 1.34, b = r * .36; const oct = (f) => { const W = w * f, H = h - (w - W), B = b * (.35 + .65 * f); return [[-W + B, -H], [W - B, -H], [W, -H + B], [W, H - B], [W - B, H], [-W + B, H], [-W, H - B], [-W, -H + B]]; };
+    let o = ''; const S = [1, .84, .68, .54]; for (let s = 0; s < 3; s++) { const A = oct(S[s]), B = oct(S[s + 1]); for (let i = 0; i < 8; i++) { const j = (i + 1) % 8, mx = (A[i][0] + A[j][0]) / 2, my = (A[i][1] + A[j][1]) / 2; o += poly([A[i], A[j], B[j], B[i]], .12 + .8 * (s % 2 ? 1 - lit(mx, my) : lit(mx, my)) + (i % 2 ? .1 : 0)); } }
+    const t = oct(.54), W = w * .54, H = h - (w - W); o += poly(t, .34); for (let i = 0; i < 5; i++) { const x0 = -W + (i * 2 * W) / 5, x1 = x0 + W * .24; o += poly([[x0 + W * .1, -H + b * .4], [x1 + W * .1, -H + b * .4], [x1, H - b * .4], [x0, H - b * .4]], [.8, .1, .95, .25, .7][i], .75); } o += poly([[-W, -H + b * .5], [-W * .1, -H], [W * .1, -H], [-W, H * .3]], 1, .42); return `<g>${o}</g>`; }
+  const R = (a) => { const cs = Math.cos(a), sn = Math.sin(a); if (cut === 'oval') return r / Math.sqrt(cs * cs + (sn / 1.34) ** 2); if (cut === 'cushion') return r / Math.pow(Math.abs(cs) ** 3.3 + Math.abs(sn / 1.05) ** 3.3, 1 / 3.3); return r; };
+  const P = (f, deg) => { const a = deg * Math.PI / 180, q = R(a) * f; return [Math.cos(a) * q, Math.sin(a) * q]; }; let o = ''; const jit = [.12, -.1, .05, -.16, .16, -.04, .1, -.12];
+  for (let i = 0; i < 8; i++) { const a = i * 45 + 22.5, t0 = P(.55, a), t1 = P(.55, a + 45), m0 = P(.78, a - 22.5), m1 = P(.78, a + 22.5), g = P(1, a), L = (d) => { const q = P(1, d); return lit(q[0], q[1]); };
+    const arc = (d0, d1) => [0, 1, 2, 3, 4].map((z) => P(1, d0 + (d1 - d0) * z / 4));
+    o += poly([m1, ...arc(a + 11.25, a + 22.5)], .1 + .8 * L(a + 17) - jit[i]) + poly([m1, ...arc(a + 22.5, a + 33.75)], .2 + .8 * L(a + 28) + jit[i]);
+    o += poly([m0, ...arc(a - 11.25, a)], .15 + .8 * L(a - 6) + jit[i]) + poly([m1, ...arc(a, a + 11.25).reverse()], .15 + .8 * L(a + 6) - jit[i]);
+    o += poly([t0, m0, g, m1], .18 + .78 * L(a) + jit[i] * .6) + poly([t0, t1, m1], .25 + .72 * L(a + 22.5) - jit[i]); }
+  const tb = Array.from({ length: 8 }, (_, i) => P(.55, i * 45 + 22.5)); o += poly(tb, .42);
+  for (let i = 0; i < 8; i++) { const a = i * 45, q = P(1, a); o += poly([[0, 0], P(.3, a - 15), P(.53, a), P(.3, a + 15)], .16 + .84 * (1 - lit(q[0], q[1])) + jit[i], .92) + poly([[0, 0], P(.25, a + 15), P(.47, a + 22.5), P(.25, a + 30)], (i % 3 ? .3 : .95), .6); }
+  o += poly([tb[3], tb[4], P(.2, 230)], 1, .8) + `<path d="M${tb.map((q) => n(q[0]) + ' ' + n(q[1])).join('L')}Z" fill="none" stroke="${c[3]}" stroke-width="${n(r * .016)}" opacity=".7"/>`;
+  return `<g>${o}</g>`;
+}
+function ringViews(o) {
+  const n = (v) => +v.toFixed(1), M = T[o.metal], C = T.s[o.stone], tall = o.cut === 'oval' || o.cut === 'emerald' ? 1.34 : 1.05; let s = '';
+  const deg = Math.PI / 180, pen = 'stroke="#3d352a" stroke-opacity=".5" stroke-width="1.100" fill="none"';
+  const cx = 262, cy = 508, ro = 206, ri = 168;
+  // pencil: axes, compass circle, lines that carry a measure from one view to the next
+  s += `<g ${pen}><path d="M${cx} 200V770M20 ${cy}H740" stroke-dasharray="22 5 3 5"/><circle cx="${cx}" cy="${cy}" r="${ri - 14}"/><path d="M${cx - 206} 712H${cx + 206}M${cx - 206} 706v12M${cx + 206} 706v12"/><path d="M${cx + 60} 246H700M${cx + 90} ${cy + ro}H700M620 206V770" stroke-dasharray="4 5"/></g>`;
+  // 1. from the front: the shank as a tapering band
+  const pt = (a, r) => [cx + Math.cos(a * deg) * r, cy + Math.sin(a * deg) * r]; const band = (f0, f1, a0, a1) => { const A = [], B = []; for (let i = 0; i <= 60; i++) { const a = a0 + (a1 - a0) * i / 60, up = Math.max(0, -Math.sin(a * deg)), w = 23 + 15 * up * up, r0 = ri + w * f0, r1 = ri + w * f1; A.push(pt(a, r0)); B.unshift(pt(a, r1)); } return 'M' + A.concat(B).map((q) => n(q[0]) + ' ' + n(q[1])).join('L') + 'Z'; };
+  s += `<ellipse cx="${cx + 14}" cy="${cy + ro + 14}" rx="180" ry="9" fill="#5d523f" opacity=".28"/>`;
+  s += `<path d="${band(0, 1, -90, 270)}" fill="${M[1]}"/><path d="${band(0, .3, -90, 270)}" fill="${M[0]}"/><path d="${band(.3, .5, -90, 270)}" fill="${M[1]}"/><path d="${band(.5, .9, 128, 262)}" fill="${M[2]}"/><path d="${band(.5, .84, -62, -8)}" fill="${M[2]}"/><path d="${band(.72, 1, 10, 118)}" fill="${M[0]}" opacity=".75"/><path d="${band(.62, .78, 150, 232)}" fill="${M[3]}"/><path d="${band(.6, .72, -48, -24)}" fill="${M[3]}"/><path d="${band(.05, .17, 20, 96)}" fill="${M[2]}" opacity=".8"/><path d="${band(.86, .94, 46, 88)}" fill="${M[1]}"/>`;
+  const topY = cy - ri - 24;
+  if (o.side !== 'plain') for (const sg of [-1, 1]) for (let i = 0; i < 7; i++) { const a = -90 + sg * (25 + i * 9.6), q = pt(a, ri + 35 - i * 1.15), r = 9.6 - i * .55; if (o.side === 'stones') s += `<circle cx="${n(q[0])}" cy="${n(q[1])}" r="${n(r + 1.6)}" fill="${M[0]}"/><g transform="translate(${n(q[0])} ${n(q[1])})">${stone('round', r, T.s.diamond)}</g>`; else { const w = pt(a, ri + 17); s += `<g transform="translate(${n(w[0])} ${n(w[1])}) rotate(${n(a + 90)})"><path d="M-9 0Q0 -11 9 0Q0 11 -9 0Z" fill="#40352a"/><path d="M-9 0Q0 -11 9 0" fill="none" stroke="${M[3]}" stroke-width="2"/><circle cy="0" r="3.600" fill="#fff"/></g>`; } }
+  // the head: basket, prongs, stone from the side
+  const w = 74, gy = topY - 62, tb = w * .56, cr = 24; s += `<path d="M${cx - 26} ${topY + 20}L${cx - w * .8} ${gy + 14}H${cx + w * .8}L${cx + 26} ${topY + 20}Q${cx} ${topY + 34} ${cx - 26} ${topY + 20}Z" fill="${M[0]}"/><path d="M${cx - 47} ${gy + 40}Q${cx} ${gy + 56} ${cx + 47} ${gy + 40}L${cx + 41} ${gy + 50}Q${cx} ${gy + 66} ${cx - 41} ${gy + 50}Z" fill="${M[2]}"/>`;
+  const mixc = (a, b, t) => { const h = (z, i) => parseInt(z.slice(1 + i * 2, 3 + i * 2), 16); return '#' + [0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * t).toString(16).padStart(2, '0')).join(''); };
+  const tri = (p, c) => `<path d="M${p.map((q) => n(cx + q[0]) + ' ' + n(gy + q[1])).join('L')}Z" fill="${c}"/>`; const dp = 58;
+  s += tri([[-w, 0], [w, 0], [w, 5], [0, dp], [-w, 5]], C[1]) + tri([[-w, 5], [-w * .45, 5], [0, dp]], C[2]) + tri([[-w * .45, 5], [-w * .1, 5], [0, dp]], C[0]) + tri([[-w * .1, 5], [w * .2, 5], [0, dp]], C[3]) + tri([[w * .2, 5], [w * .55, 5], [0, dp]], C[1]) + tri([[w * .55, 5], [w, 5], [0, dp]], C[0]);
+  s += tri([[-w, 0], [-tb, -cr], [tb, -cr], [w, 0]], C[2]) + tri([[-w, 0], [-tb, -cr], [-w * .42, 0]], C[3]) + tri([[-tb, -cr], [-w * .05, -cr], [-w * .42, 0]], C[2]) + tri([[-w * .42, 0], [-w * .05, -cr], [w * .22, 0]], C[1]) + tri([[-w * .05, -cr], [tb, -cr], [w * .22, 0]], mixc(C[2], C[3], .5)) + tri([[w * .22, 0], [tb, -cr], [w * .66, 0]], C[1]) + tri([[w * .66, 0], [tb, -cr], [w, 0]], C[0]) + tri([[-w, 0], [w, 0], [w, 4], [-w, 4]], C[3]);
+  for (const sg of [-1, 1]) s += `<path d="M${cx + sg * 22} ${topY + 22}Q${cx + sg * (w * .72)} ${gy + 40} ${cx + sg * (w - 1)} ${gy + 6}Q${cx + sg * (w + 4)} ${gy - 8} ${cx + sg * (w - 13)} ${gy - 12}" fill="none" stroke="${M[1]}" stroke-width="12" stroke-linecap="round"/><path d="M${cx + sg * 20} ${topY + 18}Q${cx + sg * (w * .7) - 2} ${gy + 38} ${cx + sg * (w - 1) - 2} ${gy + 5}Q${cx + sg * (w + 4) - 2} ${gy - 8} ${cx + sg * (w - 13)} ${gy - 13}" fill="none" stroke="${sg < 0 ? M[3] : M[2]}" stroke-width="3.500" stroke-linecap="round"/>`;
+  // 2. from above
+  const ux = 556, uy = 96, R = o.cut === 'round' ? 76 : 70; s += `<g transform="translate(${ux} ${uy})"><path d="M-186 -17Q-110 -20 -56 -34L56 -34Q110 -20 186 -17V17Q110 20 56 34L-56 34Q-110 20 -186 17Z" fill="${M[1]}"/><path d="M-186 -17Q-110 -20 -56 -34L56 -34Q110 -20 186 -17V-9Q110 -12 56 -24L-56 -24Q-110 -12 -186 -9Z" fill="${M[2]}"/><path d="M-186 -13Q-120 -15 -74 -25" fill="none" stroke="${M[3]}" stroke-width="3"/><path d="M-186 17Q-110 20 -56 34L56 34Q110 20 186 17V9Q110 12 56 25L-56 25Q-110 12 -186 9Z" fill="${M[0]}"/>`;
+  for (const sg of [-1, 1]) for (let i = 0; i < 6; i++) { const x = sg * (92 + i * 17), r = 8.600 - i * .4; if (o.side === 'stones') s += `<circle cx="${x}" r="${r + 1.8}" fill="${M[0]}"/><g transform="translate(${x} 0)">${stone('round', r, T.s.diamond)}</g>`; if (o.side === 'open' && i < 5) { const y = sg * (98 + i * 20); s += `<g transform="translate(${y} 0)"><path d="M-10 0L0 -13L10 0L0 13Z" fill="#40352a"/><path d="M-10 0L0 -13L10 0" fill="none" stroke="${M[3]}" stroke-width="2"/><circle r="4" fill="#fff"/><circle r="4" fill="none" stroke="${M[0]}"/></g>`; } }
+  s += `<ellipse cx="7" cy="9" rx="${R + 7}" ry="${n(R * tall + 6)}" fill="#40352a" opacity=".35"/>${stone(o.cut, R, C)}`; const pa = o.cut === 'emerald' ? [[-R * .86, -R * 1.2], [R * .86, -R * 1.2], [R * .86, R * 1.2], [-R * .86, R * 1.2]] : [[-1, -1], [1, -1], [1, 1], [-1, 1]].map((q) => { const f = o.cut === 'cushion' ? .77 : .69; return [q[0] * R * f, q[1] * R * f * tall]; });
+  pa.forEach((q) => { const a = Math.atan2(q[1], q[0]) / deg; s += `<g transform="translate(${n(q[0])} ${n(q[1])}) rotate(${n(a)})"><rect x="-13" y="-6" width="25" height="12" rx="6" fill="${M[0]}"/><rect x="-12" y="-6" width="22" height="9" rx="4.500" fill="${M[2]}"/><path d="M-8 -3H3" stroke="${M[3]}" stroke-width="2.600" stroke-linecap="round"/></g>`; }); s += '</g>';
+  // 3. from the side: the band edge on
+  const vx = 620, h = 62 * tall / 1.05; s += `<path d="M${vx - 13} ${cy + ro}Q${vx - 15} ${cy} ${vx - 24} ${topY + 40}Q${vx - 24} ${topY + 16} ${vx} ${topY + 14}Q${vx + 24} ${topY + 16} ${vx + 24} ${topY + 40}Q${vx + 15} ${cy} ${vx + 13} ${cy + ro}Q${vx} ${cy + ro + 6} ${vx - 13} ${cy + ro}Z" fill="${M[1]}"/><path d="M${vx - 13} ${cy + ro}Q${vx - 15} ${cy} ${vx - 24} ${topY + 40}L${vx - 13} ${topY + 40}Q${vx - 7} ${cy} ${vx - 6} ${cy + ro + 3}Z" fill="${M[2]}"/><path d="M${vx + 13} ${cy + ro}Q${vx + 15} ${cy} ${vx + 24} ${topY + 40}L${vx + 12} ${topY + 40}Q${vx + 6} ${cy} ${vx + 5} ${cy + ro + 4}Z" fill="${M[0]}"/><path d="M${vx - 12} ${cy + 130}Q${vx - 13} ${cy} ${vx - 18} ${topY + 74}" fill="none" stroke="${M[3]}" stroke-width="3" stroke-linecap="round"/>`;
+  if (o.side !== 'plain') for (let i = 0; i < 9; i++) { const y = topY + 56 + i * 17, r = 8 - i * .35; if (o.side === 'stones') s += `<circle cx="${vx}" cy="${y}" r="${n(r + 1.5)}" fill="${M[0]}"/><g transform="translate(${vx} ${y})">${stone('round', r, T.s.diamond)}</g>`; else if (i < 7) s += `<g transform="translate(${vx} ${y + i * 5})"><path d="M-12 0L0 -10L12 0L0 10Z" fill="#40352a"/><path d="M-12 0L0 -10L12 0" fill="none" stroke="${M[3]}" stroke-width="2"/><circle r="3.600" fill="#fff"/></g>`; }
+  const q2 = (p, c) => `<path d="M${p.map((q) => n(vx + q[0]) + ' ' + n(gy + q[1])).join('L')}Z" fill="${c}"/>`; s += `<path d="M${vx - 18} ${topY + 22}L${n(vx - h * .8)} ${gy + 14}H${n(vx + h * .8)}L${vx + 18} ${topY + 22}Z" fill="${M[0]}"/>` + q2([[-h, 0], [h, 0], [h, 5], [0, dp], [-h, 5]], C[1]) + q2([[-h, 5], [-h * .4, 5], [0, dp]], C[2]) + q2([[-h * .15, 5], [h * .2, 5], [0, dp]], C[3]) + q2([[h * .5, 5], [h, 5], [0, dp]], C[0]) + q2([[-h, 0], [-h * .56, -cr], [h * .56, -cr], [h, 0]], C[2]) + q2([[-h, 0], [-h * .56, -cr], [-h * .4, 0]], C[3]) + q2([[-h * .4, 0], [0, -cr], [h * .3, 0]], C[1]) + q2([[h * .5, 0], [h * .56, -cr], [h, 0]], C[0]) + q2([[-h, 0], [h, 0], [h, 4], [-h, 4]], C[3]);
+  for (const sg of [-1, 1]) s += `<path d="M${vx + sg * 17} ${topY + 24}Q${n(vx + sg * h * .72)} ${gy + 40} ${n(vx + sg * (h - 1))} ${gy + 6}Q${n(vx + sg * (h + 4))} ${gy - 8} ${n(vx + sg * (h - 13))} ${gy - 12}" fill="none" stroke="${sg < 0 ? M[2] : M[1]}" stroke-width="11" stroke-linecap="round"/>${sg < 0 ? `<path d="M${vx - 19} ${topY + 18}Q${n(vx - h * .74)} ${gy + 38} ${n(vx - h - 1)} ${gy + 4}" fill="none" stroke="${M[3]}" stroke-width="3" stroke-linecap="round"/>` : ''}`;
+  return s;
+}
+var o={"cut":"cushion","stone":"yellow","metal":"yellow","side":"open"},g=h.querySelector('[data-ring]'),W={};document.querySelectorAll('[data-g]').forEach(function(b){if(b.getAttribute('aria-pressed')==='true')W[b.dataset.g]=b.textContent;b.addEventListener('click',function(){document.querySelectorAll('[data-g='+b.dataset.g+']').forEach(function(y){y.setAttribute('aria-pressed',y===b)});o[b.dataset.g]=b.dataset.v;W[b.dataset.g]=b.textContent;g.innerHTML=ringViews(o);say()})});
+var a=document.querySelector('[data-mail]');function say(){a.href='mailto:'+a.dataset.to+'?subject='+encodeURIComponent(a.dataset.s)+'&body='+encodeURIComponent('Here is a starting point from your design sheet:\n\nStone shape: '+W.cut+'\nStone color: '+W.stone+'\nMetal: '+W.metal+'\nShoulders: '+W.side+'\n\nThe story behind it: \nNeeded by: \nMy phone: ')}say()})();
