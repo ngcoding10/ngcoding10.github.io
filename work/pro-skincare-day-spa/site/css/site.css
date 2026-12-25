@@ -2,7 +2,7 @@
 @font-face{font-family:"Figtree";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/figtree-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Figtree";font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/figtree-latin-600-normal.woff2) format("woff2")}
 
-:root{--bg:#fcfaf4;--ink:#1f1a14;--mut:#655a4b;--line:#e2d8c4;--acc:#8a5a12;--btn:#1c4037;--btnink:#ffffff;--dark:#14312a;--darkink:#f7efdc;--card:#ffffff;--tint:#efe7d5;--topbg:#14312a;--topink:#f7efdc;--focus:#c08a2e;--hero:#14312a;--heroink:#f7efdc;--hbtn:#f0d28d;--hbtnink:#1f1a14;--fd:"Forum",Georgia,serif;--fb:"Figtree",system-ui,sans-serif;--r:3px;--h1:clamp(3.2rem,6.2vw,5.8rem);--h2:clamp(2.3rem,4.8vw,3.7rem)}
+:root{--bg:#fcfaf4;--ink:#1f1a14;--mut:#655a4b;--line:#e8d5d0;--acc:#8a3a4c;--btn:#6b2f43;--btnink:#ffffff;--dark:#4a2130;--darkink:#f7efdc;--card:#ffffff;--tint:#f3e3e1;--topbg:#4a2130;--topink:#f7efdc;--focus:#c08a2e;--hero:#5b2a3a;--heroink:#f7efdc;--hbtn:#f0d28d;--hbtnink:#1f1a14;--fd:"Forum",Georgia,serif;--fb:"Figtree",system-ui,sans-serif;--r:3px;--h1:clamp(3.2rem,6.2vw,5.8rem);--h2:clamp(2.3rem,4.8vw,3.7rem)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -16,7 +16,7 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--focus,var(--acc));outline-offset:3px;border-radius:2px}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px 14px;z-index:99}
-.demo-bar{background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
+.demo-bar{position:relative;z-index:1;will-change:transform;background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
 .top{position:sticky;top:0;z-index:20;background:var(--topbg,var(--bg));color:var(--topink,var(--ink))}
 .top .wrap{display:flex;align-items:center;gap:22px;min-height:66px}
 .logo{font-family:var(--fl,var(--fd));font-weight:var(--flw,var(--fdw,400));font-size:1.35rem;line-height:1;text-decoration:none;margin-right:auto;letter-spacing:var(--flt,0)}

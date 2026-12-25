@@ -20,7 +20,7 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--focus,var(--acc));outline-offset:3px;border-radius:2px}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px 14px;z-index:99}
-.demo-bar{background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
+.demo-bar{position:relative;z-index:1;will-change:transform;background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
 .top{position:sticky;top:0;z-index:20;background:var(--topbg,var(--bg));color:var(--topink,var(--ink))}
 .top .wrap{display:flex;align-items:center;gap:22px;min-height:66px}
 .logo{font-family:var(--fl,var(--fd));font-weight:var(--flw,var(--fdw,400));font-size:1.35rem;line-height:1;text-decoration:none;margin-right:auto;letter-spacing:var(--flt,0)}

@@ -16,7 +16,7 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--focus,var(--acc));outline-offset:3px;border-radius:2px}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px 14px;z-index:99}
-.demo-bar{background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
+.demo-bar{position:relative;z-index:1;will-change:transform;background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
 .top{position:sticky;top:0;z-index:20;background:var(--topbg,var(--bg));color:var(--topink,var(--ink))}
 .top .wrap{display:flex;align-items:center;gap:22px;min-height:66px}
 .logo{font-family:var(--fl,var(--fd));font-weight:var(--flw,var(--fdw,400));font-size:1.35rem;line-height:1;text-decoration:none;margin-right:auto;letter-spacing:var(--flt,0)}
@@ -85,4 +85,4 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 .lens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(10px,3vw,44px)}.lens li{display:flex;flex-direction:column}.lens svg{width:100%;height:auto;max-width:200px}.lens div{margin-top:14px;padding-top:14px;border-top:3px solid var(--ink)}.lens h3{font-family:var(--fb);font-weight:600;font-size:1.15rem}.lens p{color:var(--mut);font-size:.98rem;line-height:1.35}.lens b{display:block;font:400 clamp(1.5rem,3vw,2.3rem)/1.1 var(--fd);margin-top:8px}
 @media(max-width:719px){.lens{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 22px}.lens svg{height:220px;width:auto;max-width:100%}.lens li:nth-child(n) svg{align-self:flex-start}}
 .adds{margin-top:40px;display:grid;gap:0 48px}@media(min-width:800px){.adds{grid-template-columns:repeat(3,1fr)}}.adds li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}.adds b{white-space:nowrap}
-.sec--story .facts dd{font-size:1.5rem}.sec h2{letter-spacing:.005em}.visit__hours h3,.plist h3{font-size:1.7rem}.logo{font-size:1.55rem}
+.sec--story .facts dd{font-size:1.5rem}.sec h2{letter-spacing:.005em}.visit__hours h3,.plist h3{font-size:1.7rem}.logo{font-size:1.55rem}/* q2 fix */@media(max-width:719px){.lens svg{height:270px}.lens li{justify-content:flex-start}}@media(max-width:899px){.v-curtain .art{height:150px}.v-curtain .hero .wrap{padding-top:156px}}

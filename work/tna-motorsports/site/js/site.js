@@ -30,9 +30,19 @@ window.HOURS = [null,[["09:00","19:00"]],[["09:00","19:00"]],[["09:00","19:00"]]
   });
 })();
 
-(function(){var S=[["Parked",6,"Let the air out and it sits down over its wheels."],["Street",48,"Ride height. The bags do the work the springs used to."],["Driveway",100,"Fill them up to clear a ramp or a bad block."]],r=document.querySelector('[data-air]'),body=document.querySelector('[data-body]'),up=document.querySelector('[data-up]'),sh=document.querySelector('[data-sh]'),bag=document.querySelector('[data-bag]'),rib=document.querySelector('[data-rib]'),top=document.querySelector('[data-top]'),pc=document.querySelector('[data-pc]'),say=document.querySelector('[data-say]'),B=[].slice.call(document.querySelectorAll('[data-stop]')),cur=+r.value,A;
-function draw(v){var t=v/100,y=48-t*70,tilt=Math.sin(t*Math.PI)*-.25;body.setAttribute('transform','translate(0 '+y.toFixed(2)+') rotate('+tilt.toFixed(3)+' 500 340)');up.setAttribute('transform','translate(0 '+y.toFixed(2)+')');sh.setAttribute('ry',(19-t*7).toFixed(1));sh.setAttribute('opacity',(1-t*.35).toFixed(2));
-var h=26+t*74,b=152,p='M40 '+b,q='',n=2,i,s=h/n,w=16-t*7;for(i=0;i<n;i++){p+='C'+(40-w-10)+' '+(b-s*i)+' '+(40-w-10)+' '+(b-s*(i+1))+' 40 '+(b-s*(i+1))}p+='H110';for(i=n;i>0;i--){p+='C'+(110+w+10)+' '+(b-s*i)+' '+(110+w+10)+' '+(b-s*(i-1))+' 110 '+(b-s*(i-1))}bag.setAttribute('d',p+'Z');for(i=0;i<=n;i++)q+='M42 '+(b-s*i).toFixed(1)+'H108';rib.setAttribute('d',q);top.setAttribute('transform','translate(0 '+(b-h).toFixed(1)+')');pc.textContent=Math.round(v)+'%'}
-function near(v){var k=0;S.forEach(function(s,i){if(Math.abs(s[1]-v)<Math.abs(S[k][1]-v))k=i});B.forEach(function(b,i){b.classList.toggle('on',i===k&&Math.abs(S[k][1]-v)<9)});if(say.textContent!==S[k][2])say.textContent=S[k][2]}
-function go(v){cancelAnimationFrame(A);r.value=v;near(v);if(matchMedia('(prefers-reduced-motion:reduce)').matches){cur=v;return draw(v)}var a=cur,t0;(function s(t){t0=t0||t||performance.now();var q=Math.min(1,((t||t0)-t0)/900),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;cur=a+(v-a)*e;draw(cur);if(q<1)A=requestAnimationFrame(s)})()}
-r.addEventListener('input',function(){cancelAnimationFrame(A);cur=+r.value;draw(cur);near(cur)});B.forEach(function(b,i){b.addEventListener('click',function(){go(S[i][1])})});draw(cur)})();
+(function () {
+  var h = document.querySelector('.q1tn'); if (!h) return; var r = h.querySelector('#q1tn-i'), o = h.querySelector('[data-o]'), S = [].slice.call(h.querySelectorAll('[data-s]')), T = [].slice.call(h.querySelectorAll('[data-t]')), raf = 0, L = ["On the ground","Ride height","All the way up"];
+  var set = function (v) { h.style.setProperty('--y', (30 - v * 0.6).toFixed(2)); r.value = v; r.setAttribute('aria-valuetext', v < 25 ? L[0] : v < 75 ? L[1] : L[2]); S.forEach(function (b) { b.setAttribute('aria-pressed', Math.abs(+b.dataset.s - v) < 6); }); };
+  var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var go = function (to, ms) { cancelAnimationFrame(raf); var a = +r.value, t0 = 0; if (still) return set(to); raf = requestAnimationFrame(function f(t) { t0 = t0 || t; var p = Math.min(1, (t - t0) / ms), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; set(a + (to - a) * e); if (p < 1) raf = requestAnimationFrame(f); }); };
+  var open = function (x) { h.dataset.open = x ? 1 : 0; o.textContent = x ? o.dataset.on : o.dataset.off; };
+  r.addEventListener('input', function () { cancelAnimationFrame(raf); set(+r.value); });
+  S.forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.s, 900); }); });
+  o.addEventListener('click', function () { open(h.dataset.open !== '1'); });
+  T.forEach(function (b) { b.addEventListener('click', function () { h.dataset.k = b.dataset.t; open(true); T.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); h.querySelectorAll('[data-kp]').forEach(function (k) { k.hidden = k.dataset.kp !== b.dataset.t; }); }); });
+  if (!still) { set(100); setTimeout(function () { if (+r.value === 100) go(0, 1500); }, 500); }
+})();
+(function () {
+  var f = document.querySelector('[data-fit]'); if (!f) return; var B = f.querySelectorAll('[data-c]'), n = f.querySelector('[data-n]');
+  B.forEach(function (b) { b.addEventListener('click', function () { var c = b.dataset.c, k = 0; B.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); f.querySelectorAll('[data-v]').forEach(function (l) { var y = !c || l.dataset.v === '*' || (' ' + l.dataset.v + ' ').indexOf(' ' + c + ' ') >= 0; l.hidden = !y; if (y) k++; }); n.textContent = k + ' kits with prices' + (c ? ' for the ' + b.textContent : ''); }); if (f.dataset.fit && b.dataset.c === f.dataset.fit) b.click(); });
+})();

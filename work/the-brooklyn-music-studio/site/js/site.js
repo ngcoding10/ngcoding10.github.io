@@ -89,3 +89,4 @@ window.HOURS = null;
     W.forEach(function (x, i) { x.addEventListener('click', function () { w = i; set(); }); }); L.forEach(function (x, i) { x.addEventListener('click', function () { l = i; set(); }); }); sb.addEventListener('change', set); set();
   });
 })(null);
+(function(){if(!matchMedia('(max-width:759px)').matches)return;var M=[].slice.call(document.querySelectorAll('.yr__m'));if(M.length<4)return;var n=new Date(),k=(n.getFullYear()-2026)*12+n.getMonth()-8;k=Math.max(0,Math.min(M.length-2,k));M.forEach(function(m,i){if(i!==k&&i!==k+1)m.hidden=true});var b=document.createElement('button');b.type='button';b.className='btn btn--line';b.textContent='Show the whole year';b.style.marginTop='18px';b.onclick=function(){M.forEach(function(m){m.hidden=false});b.remove()};document.querySelector('.yr__w').after(b)})();

@@ -30,4 +30,11 @@ window.HOURS = [[["10:00","17:00"]],null,[["10:00","18:00"]],[["10:00","18:00"]]
   });
 })();
 
-document.querySelectorAll('.sec--combs').forEach(function(s){var B=s.querySelectorAll('[data-tab]'),P=s.querySelectorAll('.combp');B.forEach(function(b){b.addEventListener('click',function(){B.forEach(function(x){x.setAttribute('aria-pressed',x===b)});P.forEach(function(p,i){p.hidden=i!=b.dataset.tab})})})});
+(function(){var D=[].slice.call(document.querySelectorAll('.q1u__d'));D.forEach(function(x){x.querySelector('button').addEventListener('click',function(){var on=!x.classList.contains('on');D.forEach(function(z){var k=z===x&&on;z.classList.toggle('on',k);z.querySelector('button').setAttribute('aria-expanded',k)})})});
+var P=document.querySelector('[data-pl]');if(!P)return;var T=[].slice.call(P.querySelectorAll('[role=tab]')),B=[].slice.call(P.querySelectorAll('[role=tabpanel]')),E=P.querySelector('[data-pt]'),Z=P.querySelector('[data-pz]'),e0=E.textContent,say='',opt='';
+function tab(i,f){T.forEach(function(t,j){t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;B[j].hidden=i!==j});if(f)T[i].focus()}
+T.forEach(function(t,i){t.addEventListener('click',function(){tab(i)});t.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();tab((i+k+T.length)%T.length,1)}})});
+document.querySelectorAll('[data-tab]').forEach(function(a){a.addEventListener('click',function(){tab(+a.dataset.tab)})});
+P.addEventListener('change',function(){var lo=0,hi=0,n=[],w=[];opt='';P.querySelectorAll('input:checked').forEach(function(i){n.push(i.dataset.n);opt=opt||i.dataset.o;if(i.dataset.lo){lo+=+i.dataset.lo;hi+=+i.dataset.hi}else w.push(i.dataset.n)});var s=lo?(lo===hi?'$'+lo:'$'+lo+' to $'+hi):'';E.textContent=n.length?n.join(', ')+(w.length?'. '+w.join(', ')+' is priced at a consultation.':''):e0;Z.textContent=s;Z.hidden=!s;say=n.length?n.join(', ')+(s?' ('+s+' on the price list)':''):''});
+P.querySelector('[data-pg]').addEventListener('click',function(){var t=document.querySelector('#request textarea'),q=document.querySelector('#request select');if(say&&t)t.value=say;if(opt&&q)[].slice.call(q.options).forEach(function(o){if(o.textContent===opt)q.value=o.value})});
+})();

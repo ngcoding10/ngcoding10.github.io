@@ -62,3 +62,4 @@ document.querySelectorAll('.hours td').forEach(function(t){var p=t.textContent.s
 (function(){var f=document.querySelector('[data-pick=flavor]');if(!f)return;var art=document.querySelector('.hero');
   f.addEventListener('change',function(e){var i=e.target;if(i.name!=='flavor')return;art.querySelectorAll('[data-fl]').forEach(function(g){if(g.getAttribute('data-fl')===i.value)g.removeAttribute('hidden');else g.setAttribute('hidden','')});
     var s=f.querySelector('.ch__say');if(s){s.querySelector('[data-n]').textContent=i.dataset.n;s.querySelector('[data-p]').textContent=i.dataset.p;s.querySelector('[data-d]').textContent=i.dataset.d}})})();
+(function(){var n=document.querySelector('.mn__none');if(n)n.textContent='Nothing by that name. Try a shorter word, or ask at the counter.'})();

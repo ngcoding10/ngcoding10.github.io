@@ -104,3 +104,4 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 .bk{display:grid;gap:20px 60px;align-items:center}.bk>*{min-width:0}.bk canvas{display:block;width:100%;height:auto;aspect-ratio:1}.bk .sec__head{margin-bottom:22px}.bk__l{border-top:1px solid var(--line)}.bk__l a{display:flex;align-items:center;min-height:58px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:1.14rem;text-decoration:none}.bk__l a:hover{text-decoration:underline}
 @media(min-width:900px){.bk{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}}
 @media(min-width:900px){.rm li{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;padding:24px 0}}
+@media(min-width:900px){.hero h1{padding-top:9px}}

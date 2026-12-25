@@ -2,7 +2,7 @@
 @font-face{font-family:"Rubik";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/rubik-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Rubik";font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/rubik-latin-600-normal.woff2) format("woff2")}
 
-:root{--bg:#fff8ec;--ink:#331429;--mut:#6b5262;--line:#e4d5c8;--acc:#b3264a;--btn:#ffcf4a;--btnink:#331429;--dark:#4a1c3c;--darkink:#fff3dc;--card:#ffffff;--tint:#fde3c4;--herobg:#4a1c3c;--heroink:#fff3dc;--topbg:#4a1c3c;--topink:#fff3dc;--focus:#ffcf4a;--fd:"Chango",Impact,system-ui,sans-serif;--fb:"Rubik",system-ui,sans-serif;--r:18px;--rb:999px;--h1:clamp(2.05rem,4vw,3.6rem);--h2:clamp(1.6rem,3.7vw,2.6rem)}
+:root{--bg:#fff8ec;--ink:#14301f;--mut:#4f6457;--line:#dde0cc;--acc:#b4500f;--btn:#ffa436;--btnink:#14301f;--dark:#17402a;--darkink:#fff6e0;--card:#ffffff;--tint:#ffe6bf;--herobg:#17402a;--heroink:#fff6e0;--topbg:#17402a;--topink:#fff6e0;--focus:#ffa436;--fd:"Chango",Impact,system-ui,sans-serif;--fb:"Rubik",system-ui,sans-serif;--r:18px;--rb:999px;--h1:clamp(2.05rem,4vw,3.6rem);--h2:clamp(1.6rem,3.7vw,2.6rem)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -16,7 +16,7 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--focus,var(--acc));outline-offset:3px;border-radius:2px}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px 14px;z-index:99}
-.demo-bar{background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
+.demo-bar{position:relative;z-index:1;will-change:transform;background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
 .top{position:sticky;top:0;z-index:20;background:var(--topbg,var(--bg));color:var(--topink,var(--ink))}
 .top .wrap{display:flex;align-items:center;gap:22px;min-height:66px}
 .logo{font-family:var(--fl,var(--fd));font-weight:var(--flw,var(--fdw,400));font-size:1.35rem;line-height:1;text-decoration:none;margin-right:auto;letter-spacing:var(--flt,0)}

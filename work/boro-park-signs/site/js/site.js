@@ -50,3 +50,4 @@ else if(st.f==='JPG'){a='Sometimes.';b='A JPG is fine when it is a stock photo a
 else{a='That works.';b='Full size at 300 ppi, in CMYK, with the layers kept in a PSD.';}
 s.querySelector('[data-a]').innerHTML='<b>'+a+'</b> <span>'+b+'</span>';}
 s.querySelectorAll('[data-g]').forEach(function(g){var l=g.querySelectorAll('button');l.forEach(function(b){b.addEventListener('click',function(){l.forEach(function(x){x.setAttribute('aria-pressed',x===b);});st[g.dataset.g]=b.dataset.v;say();});});});})();
+(function(){var i=document.querySelector('[data-type]');if(i)i.maxLength=24})();

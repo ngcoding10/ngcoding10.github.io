@@ -16,7 +16,7 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--focus,var(--acc));outline-offset:3px;border-radius:2px}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px 14px;z-index:99}
-.demo-bar{background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
+.demo-bar{position:relative;z-index:1;will-change:transform;background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
 .top{position:sticky;top:0;z-index:20;background:var(--topbg,var(--bg));color:var(--topink,var(--ink))}
 .top .wrap{display:flex;align-items:center;gap:22px;min-height:66px}
 .logo{font-family:var(--fl,var(--fd));font-weight:var(--flw,var(--fdw,400));font-size:1.35rem;line-height:1;text-decoration:none;margin-right:auto;letter-spacing:var(--flt,0)}
@@ -92,3 +92,4 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 .ph__k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.ph__k button{background:linear-gradient(#fff,#ffe6f1);border:2px solid #a80f58;border-radius:16px;min-height:64px;padding:5px 3px 7px;display:grid;justify-items:center;align-content:center;gap:3px;color:#120a10;box-shadow:0 5px 0 #a80f58;transition:transform .08s,box-shadow .08s}.ph__k button b{font:700 1.28rem/1 var(--fd)}.ph__k button span{font:600 .84rem/1.05 var(--fb);text-align:center}.ph__k button[aria-pressed=true]{background:#120a10;color:#ffe500;transform:translateY(4px);box-shadow:0 1px 0 #a80f58}
 @media(min-width:960px){.hl{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;min-height:min(760px,calc(100vh - 100px));padding:14px 0 34px}.ph{justify-self:end;margin:0 10px 0 0}.ph__k button{min-height:min(66px,9.4vh)}.ph__k{gap:min(10px,1.3vh)}}
 @media(max-width:959px){.hl{padding:22px 0 44px;gap:22px}.ph{width:min(100%,400px);padding-left:22px}.ph__cord{left:-46px;top:60px;width:86px}.v-keypad .hero .lede,.v-keypad .hero .status{margin-top:12px}.v-keypad .hero .actions{margin-top:16px}}@media(max-width:350px){.ph__k button span{font-size:.79rem}.ph__b{padding-inline:12px}}
+.sec--visit a[href*="google.com/maps"],.bar a[href*="google.com/maps"]{display:none!important}

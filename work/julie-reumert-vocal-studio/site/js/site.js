@@ -126,3 +126,4 @@ window.HOURS = null;
   r.addEventListener('input', function () { cancelAnimationFrame(raf); raf = 0; lvl = r.value / 100; paint(); });
   var tm; addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(size, 120); }); size();
 })({"reach":["The front row can hear you","The back of the seats","The first tier","The second tier","The third tier","The fourth tier","The last row, under the roof"],"dark":"#0c1715","velvet":[[224,82,90],[165,31,51],[75,13,27]]});
+(function(){document.querySelectorAll('.visit a[href*="google.com/maps"]').forEach(function(a){a.href='#write';a.removeAttribute('target');a.textContent='Ask for a lesson'})})();

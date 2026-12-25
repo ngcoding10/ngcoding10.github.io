@@ -16,7 +16,7 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--focus,var(--acc));outline-offset:3px;border-radius:2px}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px 14px;z-index:99}
-.demo-bar{background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
+.demo-bar{position:relative;z-index:1;will-change:transform;background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
 .top{position:sticky;top:0;z-index:20;background:var(--topbg,var(--bg));color:var(--topink,var(--ink))}
 .top .wrap{display:flex;align-items:center;gap:22px;min-height:66px}
 .logo{font-family:var(--fl,var(--fd));font-weight:var(--flw,var(--fdw,400));font-size:1.35rem;line-height:1;text-decoration:none;margin-right:auto;letter-spacing:var(--flt,0)}
@@ -77,3 +77,4 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 @media(min-width:900px){.hero{--fl:104px}.v-room .hero__in{position:relative;min-height:min(700px,calc(100vh - 110px));display:grid;align-items:center}.v-room .hero__txt{width:min(1180px,100% - 40px);margin-inline:auto;padding:0 0 110px}.v-room .hero__txt>*{max-width:500px}.v-room .br{position:absolute;right:max(10px,calc(50vw - 660px));bottom:28px;left:auto;width:min(760px,56vw,108vh);margin:0;transform:none}.v-room .br__say{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:min(1180px,100% - 40px);padding:0;justify-content:flex-start;min-height:0}.v-room .br__say p{flex:0 1 auto}
 .v-wide .hero__txt{text-align:center;padding-top:50px}.v-wide .hero__txt .lede{margin-inline:auto}.v-wide .hero .actions{justify-content:center}.v-wide .br{width:min(900px,96vh)}}
 .rq{border:2px solid var(--line)}.vis{display:grid;gap:30px}.vis svg{width:100%;border-radius:var(--r);margin-bottom:16px}.vis p{color:var(--mut);margin-top:6px}@media(min-width:820px){.vis{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}}
+@media(min-width:900px){.hero h1{padding-top:24px}}

@@ -17,7 +17,7 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--focus,var(--acc));outline-offset:3px;border-radius:2px}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px 14px;z-index:99}
-.demo-bar{background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
+.demo-bar{position:relative;z-index:1;will-change:transform;background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
 .top{position:sticky;top:0;z-index:20;background:var(--topbg,var(--bg));color:var(--topink,var(--ink))}
 .top .wrap{display:flex;align-items:center;gap:22px;min-height:66px}
 .logo{font-family:var(--fl,var(--fd));font-weight:var(--flw,var(--fdw,400));font-size:1.35rem;line-height:1;text-decoration:none;margin-right:auto;letter-spacing:var(--flt,0)}
@@ -99,4 +99,4 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 .tone-dark .chipset li{background:transparent}
 .find{display:grid;gap:34px 72px}@media(min-width:900px){.find{grid-template-columns:.9fr 1.1fr}}.find__box{display:grid;gap:8px;margin-top:28px;font-weight:600}.find__box input{font:400 1.25rem/1.2 var(--fb);min-height:62px;padding:0 18px;border:0;border-radius:4px;background:#fffdf6;color:#231a12;width:100%;min-width:0}
 .find__try{margin-top:16px;color:var(--mut)}.find__try button{font:600 1rem/1 var(--fb);color:var(--darkink);background:none;border:0;border-bottom:2px solid #d7a63f;padding:14px 2px 6px;margin:0 8px;cursor:pointer;min-height:44px}
-.find__n{font-weight:600;color:#e9bd62;margin-bottom:8px}.find__out{min-height:460px}.find__out li{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}.find__out b{font-weight:600;font-size:1.1rem}.find__out span{color:var(--mut);text-align:right;white-space:nowrap}
+.find__n{font-weight:600;color:#e9bd62;margin-bottom:8px}.find__out{min-height:460px}.find__out li{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}.find__out b{font-weight:600;font-size:1.1rem}.find__out span{color:var(--mut);text-align:right;white-space:nowrap}/* q2 fix */@media(min-width:900px){#shop{padding-bottom:40px}}

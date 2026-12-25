@@ -109,3 +109,4 @@ h1{line-height:1.02}h2{line-height:1.1}h3{font-size:1.15rem;line-height:1.25}
 .sec--menu.finding .mn__idx,.sec--menu.finding .mn__note{display:none}.sec--menu.finding .mn__part{padding-top:14px}.mn__g[hidden],.mn__g li[hidden]{display:none!important}
 .mn__g{scroll-margin-top:76px}
 .mn__g h3{font-size:clamp(1.2rem,2.3vw,1.55rem)}.mn__g li .n{max-width:none}
+/* q2 foldcss */.q2f{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;min-height:52px;background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}.q2f::after{content:"+";font-size:1.4em;line-height:1;font-family:var(--fb)}.q2f[aria-expanded=true]::after{content:"−"}.q2-shut>*:not(h3):not(:has(h3)){display:none}

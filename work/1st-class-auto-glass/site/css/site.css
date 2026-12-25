@@ -100,3 +100,4 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 .pcs{display:grid}.pcs div{border-top:2px solid var(--ink);padding:18px 0 26px}.pcs dt{font:700 clamp(1.600rem,3.400vw,2.400rem)/1.04 var(--fd);letter-spacing:-.035em}.pcs dd{margin-top:9px;color:var(--mut);font-size:1.08rem;max-width:32em}@media(min-width:820px){.pcs{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}}
 .nms{font:700 clamp(1.550rem,4.700vw,3.300rem)/1.22 var(--fd);letter-spacing:-.04em}.nms span{white-space:nowrap}.nms span:nth-child(even){color:var(--mut)}@media(max-width:360px){.nms span{white-space:normal}}
 
+@media(max-width:480px){.hero .status{font-size:.95rem;letter-spacing:-.01em}}

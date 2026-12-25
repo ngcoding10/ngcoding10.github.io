@@ -1,4 +1,4 @@
-window.HOURS = null;
+window.HOURS = [[["11:00","19:00"]],[["11:00","20:00"]],[["11:00","20:00"]],[["11:00","20:00"]],[["11:00","20:00"]],[["11:00","20:00"]],[["10:00","20:00"]]];
 (function () {
   // Open now, in New York time
   var H = window.HOURS, D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];

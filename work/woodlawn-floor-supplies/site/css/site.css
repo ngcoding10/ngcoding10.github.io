@@ -93,3 +93,4 @@ h1{line-height:.94}.logo{font-size:1.28rem}
 .bk{display:grid;gap:26px 60px}.bk canvas{display:block;width:100%;height:auto;border-radius:4px}.bk .pk button{border-color:var(--ink)}.bk .pk [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.bk .pk.three{grid-template-columns:repeat(3,minmax(0,1fr))}.bk .pk.two{grid-template-columns:repeat(2,minmax(0,1fr))}.bk label{display:flex;justify-content:space-between;font-weight:600;margin-top:16px}.bk input{width:100%;height:42px;margin:0;accent-color:var(--acc)}.bk__o{font:700 clamp(2.8rem,9vw,4.4rem)/1 var(--fd);margin-top:14px}.bk__o small{display:block;font:400 1.08rem/1.45 var(--fb);color:var(--mut);margin-top:8px;letter-spacing:0}
 @media(min-width:900px){.bk{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}}
 .split h3{font-size:1.45rem}
+@media(min-width:900px){.sd__w{height:clamp(650px,calc(100vh - 226px),720px)}}

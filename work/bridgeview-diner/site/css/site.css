@@ -17,7 +17,7 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--focus,var(--acc));outline-offset:3px;border-radius:2px}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px 14px;z-index:99}
-.demo-bar{background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
+.demo-bar{position:relative;z-index:1;will-change:transform;background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
 .top{position:sticky;top:0;z-index:20;background:var(--topbg,var(--bg));color:var(--topink,var(--ink))}
 .top .wrap{display:flex;align-items:center;gap:22px;min-height:66px}
 .logo{font-family:var(--fl,var(--fd));font-weight:var(--flw,var(--fdw,400));font-size:1.35rem;line-height:1;text-decoration:none;margin-right:auto;letter-spacing:var(--flt,0)}
@@ -104,4 +104,4 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 .ok{display:grid;gap:40px 70px;align-items:center}.ok p{margin-top:16px;max-width:32em;font-size:1.1rem}.ok .btn{background:#ffd95e;border-color:#ffd95e;color:#17302a}.ok .btn--line{background:none;border-color:currentColor;color:inherit}
 .ok__n{display:flex;align-items:center;gap:18px}.ok__n button{width:56px;height:56px;border-radius:50%;border:2px solid currentColor;background:none;color:inherit;font:600 1.7rem/1 var(--fb);cursor:pointer}.ok__n button:disabled{opacity:.4}.ok__n output{font-weight:600;font-size:1.1rem;min-width:7.4em;text-align:center}.ok__n b{font:400 2.6rem/1 var(--fd);color:#ffd95e;display:inline-block;margin-right:4px}
 .ok__t{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:12px;margin-top:20px;align-content:start}.ok__t svg{width:100%;height:auto}
-@media(min-width:900px){.ok{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:900px){.ok{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}/* q2 foldcss */.q2f{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;min-height:52px;background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}.q2f::after{content:"+";font-size:1.4em;line-height:1;font-family:var(--fb)}.q2f[aria-expanded=true]::after{content:"−"}.q2-shut>*:not(h3):not(:has(h3)){display:none}

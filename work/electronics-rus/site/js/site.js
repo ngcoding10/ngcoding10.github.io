@@ -1,4 +1,4 @@
-window.HOURS = [[["10:00","18:30"]],[["10:00","19:00"]],[["10:00","19:00"]],[["10:00","19:00"]],[["10:00","19:00"]],[["10:00","19:00"]],null];
+window.HOURS = [[["10:30","18:00"]],[["10:30","18:45"]],[["10:30","18:45"]],[["10:30","18:45"]],[["10:30","18:45"]],null,null];
 (function () {
   // Open now, in New York time
   var H = window.HOURS, D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -34,3 +34,4 @@ window.HOURS = [[["10:00","18:30"]],[["10:00","19:00"]],[["10:00","19:00"]],[["1
 function put(){var x=D.g[cur];t.querySelector('b').textContent=x.t;t.querySelector('p').textContent=fix?(x.fix||D.no):x.buy;g.forEach(function(b,i){b.setAttribute('aria-pressed',i===cur);});}
 g.forEach(function(b,i){b.addEventListener('click',function(){cur=i;put();});});w.querySelectorAll('.sw2 button').forEach(function(b,i){b.addEventListener('click',function(){fix=i===1;w.classList.toggle('is-fix',fix);w.querySelectorAll('.sw2 button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});if(fix&&!D.g[cur].fix)for(var k=0;k<D.g.length;k++)if(D.g[k].fix){cur=k;break;}put();});});})();
 (function(){var s=document.getElementById('er-s');if(!s)return;var r=document.getElementById('er-r'),l=document.getElementById('er-l');function d(){var x=s.value*2.6;r.setAttribute('width',x+14);l.setAttribute('transform','translate('+(x-130)+' 0)');}s.addEventListener('input',d);d();})();
+(function(){document.querySelectorAll('.hours tr').forEach(function(r){var t=r.querySelector('th');if(/^Friday/.test(t.textContent)){var n=r.cloneNode(true),d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'})).getDay(),two=r.dataset.days.length>1;t.textContent='Friday';r.querySelector('td').textContent='Call first';r.dataset.days='5';r.classList.toggle('today',d===5);if(two){n.dataset.days='6';n.querySelector('th').textContent='Saturday';n.classList.toggle('today',d===6);r.after(n)}}})})();

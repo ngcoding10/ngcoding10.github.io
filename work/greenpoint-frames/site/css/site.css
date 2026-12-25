@@ -2,10 +2,6 @@
 @font-face{font-family:"Familjen Grotesk";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/familjen-grotesk-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Familjen Grotesk";font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/familjen-grotesk-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Limelight";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/limelight-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Shrikhand";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/shrikhand-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Chango";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/chango-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Bodoni Moda";font-weight:700;font-style:italic;font-display:swap;src:url(../fonts/bodoni-moda-latin-700-italic.woff2) format("woff2")}
-@font-face{font-family:"Bodoni Moda";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/bodoni-moda-latin-700-normal.woff2) format("woff2")}
 
 :root{--bg:#f8f4e8;--ink:#1c2321;--mut:#515a55;--line:#d6d1bf;--acc:#2f6b4c;--btn:#1c2321;--btnink:#ffffff;--dark:#1c2321;--darkink:#f8f4e8;--card:#ffffff;--tint:#e6ead6;--topbg:#1c2321;--topink:#f8f4e8;--focus:#d9762e;--fd:"Big Shoulders Display",Impact,system-ui,sans-serif;--fb:"Familjen Grotesk",system-ui,sans-serif;--r:3px;--fdw:700;--h1:clamp(3.3rem,14.6vw,7.4rem);--h2:clamp(2.4rem,7vw,4.6rem);--s1:#b7d3b0;--s2:#edf0d6}
 *,*::before,*::after{box-sizing:border-box}

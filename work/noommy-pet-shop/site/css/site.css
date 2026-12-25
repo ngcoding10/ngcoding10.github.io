@@ -87,3 +87,4 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 @media(max-width:779px){.rws.n2,.rws.n4{gap:34px}}
 @media(min-width:960px){.hero--dr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.040fr);min-height:min(calc(100vh - 100px),880px)}.dr__w{padding:26px 48px 26px max(20px,calc((100vw - 1180px)/2));align-self:center;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}.dr__s{position:relative}.dr__p{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.dr__o button{flex:0 1 auto}}
 .tone-dark .btn--line{color:var(--darkink)}.gm{display:grid;gap:30px 70px;grid-template-columns:minmax(0,1fr)}
+@media(max-width:480px){.logo{font-size:1.05rem}}

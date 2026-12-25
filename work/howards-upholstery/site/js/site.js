@@ -36,7 +36,7 @@ text:function(s,sel,v){s.querySelectorAll(sel).forEach(function(n){n.textContent
 say:function(n,v){document.querySelectorAll('form.rq [name="'+n+'"]').forEach(function(i){i.value=v;});}};
 (function(){var s=document.querySelector('[data-uf=dinette]');if(!s)return;
 function lab(q){var b=s.querySelector(q+'[aria-pressed=true]');return b?(b.getAttribute('aria-label')||b.textContent):'';}
-function say(){UF.say('Fabric idea',lab('[data-fab]')+' with '+lab('[data-welt]').toLowerCase()+' welt');}
+function say(){UF.say('Fabric idea',lab('[data-fab]')+' with '+lab('[data-welt]').toLowerCase()+' piping');}
 UF.group(s,'[data-fab]',function(b){UF.cover(s.querySelector('.piece'),b.dataset.fab);UF.text(s,'[data-fabric-name]',b.getAttribute('aria-label'));say();});
 UF.group(s,'[data-welt]',function(b){s.style.setProperty('--welt',b.dataset.welt);say();});})();
 var PAD=(function PAD_CODE() {

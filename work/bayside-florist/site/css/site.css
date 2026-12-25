@@ -16,7 +16,7 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--focus,var(--acc));outline-offset:3px;border-radius:2px}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px 14px;z-index:99}
-.demo-bar{background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
+.demo-bar{position:relative;z-index:1;will-change:transform;background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
 .top{position:sticky;top:0;z-index:20;background:var(--topbg,var(--bg));color:var(--topink,var(--ink))}
 .top .wrap{display:flex;align-items:center;gap:22px;min-height:66px}
 .logo{font-family:var(--fl,var(--fd));font-weight:var(--flw,var(--fdw,400));font-size:1.35rem;line-height:1;text-decoration:none;margin-right:auto;letter-spacing:var(--flt,0)}
@@ -82,3 +82,4 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 @media(max-width:959px){.hero--pk .actions .btn+.btn{display:none}}
 @media(min-width:960px){.pk__c--x{display:block}.pk__top{width:min(1180px,100% - 40px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.050fr) minmax(0,.95fr);align-items:end}.hero--pk .hero__txt{padding:30px 0 74px}.hero--pk .lede{max-width:25em}.pk__p{height:min(calc(100vh - 372px),540px);min-height:400px;margin:0 0 0 auto}.pk__k{height:clamp(138px,19vh,180px)}.pk__s{position:static}.pk__l{height:46px;margin-top:-52px}.pk__f{height:48px}.pk__card{position:absolute;z-index:4;right:max(20px,calc((100vw - 1180px)/2 + 372px));width:212px;bottom:calc(clamp(138px,19vh,180px) + 100px);padding:18px 18px 20px;box-shadow:0 14px 22px -10px #0007;transform:rotate(-1.500deg)}.pk__card i{display:block;margin:4px 0 0}.pk__card span{font-size:.96rem;min-height:4.500em}.hero--pk{--gap:0}}
 @media(min-width:960px) and (max-width:1150px){.pk__card{right:330px;width:200px}}
+@media(max-width:899px){.hero .lede{margin-top:8px!important}.hero .actions{margin-top:12px!important}.hero h1{font-size:2rem}}

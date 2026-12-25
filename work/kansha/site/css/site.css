@@ -17,7 +17,7 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--focus,var(--acc));outline-offset:3px;border-radius:2px}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px 14px;z-index:99}
-.demo-bar{background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
+.demo-bar{position:relative;z-index:1;will-change:transform;background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
 .top{position:sticky;top:0;z-index:20;background:var(--topbg,var(--bg));color:var(--topink,var(--ink))}
 .top .wrap{display:flex;align-items:center;gap:22px;min-height:66px}
 .logo{font-family:var(--fl,var(--fd));font-weight:var(--flw,var(--fdw,400));font-size:1.35rem;line-height:1;text-decoration:none;margin-right:auto;letter-spacing:var(--flt,0)}
@@ -104,4 +104,4 @@ h3{font-family:var(--fb);font-weight:600}.plist h3{font-family:var(--fd);font-we
 .sec--menu.finding .mn__idx,.sec--menu.finding .mn__note{display:none}.sec--menu.finding .mn__part{padding-top:14px}.mn__g[hidden],.mn__g li[hidden]{display:none!important}
 .mn__g{scroll-margin-top:76px}
 
-.ch{display:grid;gap:26px 80px}.ch p{font-size:1.15rem;max-width:34em}.ch p+p{margin-top:1em}.ho{display:grid;gap:52px 80px}.ho h2{font-size:clamp(2.1rem,4.4vw,3.2rem)}.ho p:not(.actions){margin-top:14px;max-width:28em}@media(min-width:900px){.ch,.ho{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.ch{display:grid;gap:26px 80px}.ch p{font-size:1.15rem;max-width:34em}.ch p+p{margin-top:1em}.ho{display:grid;gap:52px 80px}.ho h2{font-size:clamp(2.1rem,4.4vw,3.2rem)}.ho p:not(.actions){margin-top:14px;max-width:28em}@media(min-width:900px){.ch,.ho{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}/* q2 foldcss */.q2f{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;min-height:52px;background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}.q2f::after{content:"+";font-size:1.4em;line-height:1;font-family:var(--fb)}.q2f[aria-expanded=true]::after{content:"−"}.q2-shut>*:not(h3):not(:has(h3)){display:none}

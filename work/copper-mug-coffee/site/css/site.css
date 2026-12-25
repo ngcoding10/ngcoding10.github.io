@@ -16,7 +16,7 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--focus,var(--acc));outline-offset:3px;border-radius:2px}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px 14px;z-index:99}
-.demo-bar{background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
+.demo-bar{position:relative;z-index:1;will-change:transform;background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
 .top{position:sticky;top:0;z-index:20;background:var(--topbg,var(--bg));color:var(--topink,var(--ink))}
 .top .wrap{display:flex;align-items:center;gap:22px;min-height:66px}
 .logo{font-family:var(--fl,var(--fd));font-weight:var(--flw,var(--fdw,400));font-size:1.35rem;line-height:1;text-decoration:none;margin-right:auto;letter-spacing:var(--flt,0)}
@@ -91,3 +91,4 @@ h1,h2{line-height:.94}h3{letter-spacing:.012em}.logo{font-size:1.9rem;letter-spa
 @media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;min-height:min(780px,calc(100vh - 102px));padding-block:0;align-items:center}.hero__txt{padding-top:34px;align-self:end}.hero__p{align-self:start;padding:26px 0 30px}.hero__a{grid-column:2;grid-row:1/3;margin:0;width:min(116%,86vh);justify-self:center;align-self:start}.v-left .hero__a{grid-column:1}.v-left .hero__txt,.v-left .hero__p{grid-column:2}}
 .sec--gl{overflow:hidden}.gl{display:grid;gap:24px 60px;grid-template-columns:minmax(0,1fr)}.gl .rd__in{flex-direction:row}.gl__a{color:var(--ink)}.glass{width:min(100%,520px);height:auto;margin-inline:auto;font-family:var(--fb)}.glass[hidden],.gl__a>[hidden]{display:none}@media(min-width:900px){.gl{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}}
 .tone-dark{--on:#e59a63;--onink:#1c1008;--btn:#e59a63;--btnink:#1c1008;--acc:#e59a63}.gl .sec__head{margin-bottom:26px}.shop .status{font-size:.98rem}.story .actions{margin-top:24px}
+@media(max-width:899px){.hero .wrap{padding-top:4px}.hero h1{font-size:2.9rem}.hero__a{width:min(66%,280px)!important}.spot{margin-top:6px}}

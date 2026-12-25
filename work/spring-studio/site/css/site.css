@@ -105,3 +105,4 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 .kit{display:grid;gap:36px 70px;align-items:center}.kit .sec__head{margin-bottom:22px}.kit p+p{margin-top:1em}.kit>*{min-width:0}@media(min-width:900px){.kit{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
 .facts dd{font-size:1.9rem}
 
+.brd__b{position:relative}.brd__b::after{content:"The model is on a break.";position:absolute;right:44px;bottom:34px;font:400 1.15rem/1 var(--fd);color:#3a342c}.ps li i{opacity:.45}

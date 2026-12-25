@@ -64,3 +64,7 @@ document.querySelectorAll('.hours td').forEach(function(t){var p=t.textContent.s
   f.addEventListener('change',function(e){if(e.target.name==='top')show(e.target)});show(f.querySelector('input:checked'));
   if(add){var say=function(){tot.textContent=n?n+(n===1?' slice, $':' slices, $')+sum+' before tax':'';rst.hidden=!n};add.addEventListener('click',function(){n++;sum+= +cur.dataset.p;say()});rst.addEventListener('click',function(){n=sum=0;say();add.focus()})}
 })();
+(function(){var f=document.querySelector('.pk'),o=f&&f.querySelector('output');if(!o)return;var S={cheese:[17,20,22],margherita:[24,26,30],shrimp:[30,32,37],olives:[20,23,25],broccoli:[20,23,25]},N=['14 inch','16 inch','18 inch'],k=0;
+var z=document.createElement('fieldset');z.className='q2vt';z.innerHTML='<legend>Size</legend>'+N.map(function(n,i){return '<label><input type="radio" name="size" value="'+i+'"'+(i?'':' checked')+'><span>'+n+'</span></label>'}).join('');f.querySelector('.pk__say').before(z);
+function say(){var c=f.querySelector('input[name=top]:checked');o.textContent=c.dataset.n+', '+N[k]+', $'+(S[c.value]||[19,23,25])[k]}
+z.addEventListener('change',function(e){e.stopPropagation();k=+e.target.value;say()});f.querySelectorAll('input[name=top]').forEach(function(i){i.addEventListener('change',function(){setTimeout(say,0)})});say()})();

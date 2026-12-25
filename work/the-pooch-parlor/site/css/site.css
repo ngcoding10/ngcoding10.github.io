@@ -17,7 +17,7 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--focus,var(--acc));outline-offset:3px;border-radius:2px}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px 14px;z-index:99}
-.demo-bar{background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
+.demo-bar{position:relative;z-index:1;will-change:transform;background:#141414;color:#f4f4f4;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
 .top{position:sticky;top:0;z-index:20;background:var(--topbg,var(--bg));color:var(--topink,var(--ink))}
 .top .wrap{display:flex;align-items:center;gap:22px;min-height:66px}
 .logo{font-family:var(--fl,var(--fd));font-weight:var(--flw,var(--fdw,400));font-size:1.35rem;line-height:1;text-decoration:none;margin-right:auto;letter-spacing:var(--flt,0)}
@@ -88,3 +88,4 @@ h3{font-size:1.3rem;line-height:1.2}p{text-wrap:pretty}
 .tags{display:grid;gap:14px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:1000px){.tags{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tags li{background:var(--card);color:var(--ink);border-radius:26px 26px 60px 60px;border:3px solid var(--acc);padding:42px clamp(12px,3vw,30px) 34px;text-align:center;position:relative}.tone-dark .tags li{background:#fff;color:#3a0628;border-color:#ffb3da}.tags li::before{content:"";position:absolute;left:50%;top:13px;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:3px solid var(--acc);background:var(--bg)}.tone-dark .tags li::before{background:#4b0834}.tags h3{font-size:clamp(1.2rem,4.6vw,1.6rem)}.tags p{margin-top:8px;color:#744861}
 .visit__hours h3,.faq h3{font-family:var(--fb);font-weight:700}.sec--request.tone-tint .rq{background:#fff}
+/* q2 fix */.ct{height:74px;width:auto;margin:0 auto 10px;display:block}.tags{grid-auto-flow:dense}@media(max-width:999px){.tags li:last-child:nth-child(odd){grid-column:1/-1;border-radius:26px;padding-bottom:28px}}

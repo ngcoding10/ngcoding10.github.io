@@ -1,4 +1,4 @@
-window.HOURS = [null,[["07:00","18:00"]],[["07:00","18:00"]],[["07:00","18:00"]],[["07:00","18:00"]],[["07:00","18:00"]],null];
+window.HOURS = [null,[["07:00","18:00"]],[["07:00","18:00"]],[["07:00","18:00"]],[["07:00","18:00"]],[["07:00","18:00"]],[["08:00","12:00"]]];
 (function () {
   // Open now, in New York time
   var H = window.HOURS, D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -39,4 +39,3 @@ h.querySelectorAll('[data-mo]').forEach(function(b,k){b.addEventListener('click'
 var pic=q('[data-mo-drag]'),dn=null;pic.addEventListener('pointerdown',function(e){dn=[e.clientX,e.clientY,x,y,900/pic.getBoundingClientRect().width];try{pic.setPointerCapture(e.pointerId)}catch(z){}});pic.addEventListener('pointermove',function(e){if(!dn)return;x=dn[2]+(e.clientX-dn[0])*dn[4];y=dn[3]+(e.pointerType==='mouse'?(e.clientY-dn[1])*dn[4]:0);var m=L[i];if(Math.abs(mod(x,m.w))<5)x-=mod(x,m.w);draw()});['pointerup','pointercancel'].forEach(function(t){pic.addEventListener(t,function(){dn=null})});
 q('[data-mo-fix]').addEventListener('click',function(){var m=L[i],a=mod(x,m.w),b=mod(y,m.h),x0=x,y0=y,t0=null;if(matchMedia('(prefers-reduced-motion:reduce)').matches){x-=a;y-=b;draw();return}requestAnimationFrame(function f(t){t0=t0||t;var p=Math.min(1,(t-t0)/420),k=1-Math.pow(1-p,3);x=x0-a*k;y=y0-b*k;if(p===1){x=x0-a;y=y0-b}draw();if(p<1)requestAnimationFrame(f)})});
 q('[data-mo-match]').addEventListener('click',function(e){match=!match;e.currentTarget.setAttribute('aria-pressed',match);draw()});draw()})();
-(function(){document.querySelectorAll('.hours tr').forEach(function(r){var t=r.querySelector('th');if(/^Saturday and Sunday/.test(t.textContent)){var n=r.cloneNode(true),d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'})).getDay();t.textContent='Saturday';r.querySelector('td').textContent='By appointment';r.dataset.days='6';n.querySelector('th').textContent='Sunday';n.dataset.days='0';r.after(n);r.classList.toggle('today',d===6);n.classList.toggle('today',d===0)}})})();

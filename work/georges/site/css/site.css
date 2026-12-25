@@ -109,3 +109,4 @@ h1{line-height:1.04}h2{line-height:1.08}h3{font-size:1.4rem}
 .sec--menu.finding .mn__idx,.sec--menu.finding .mn__note{display:none}.sec--menu.finding .mn__part{padding-top:14px}.mn__g[hidden],.mn__g li[hidden]{display:none!important}
 .mn__g{scroll-margin-top:76px}
 .mn__g li.only .n{max-width:none}
+@media(min-width:960px){.v-mat .pl8{margin-left:-20px}.v-mat .pl8 svg{width:104%;margin-left:-2%}.v-mat .mat{inset:6% 27% -6% -3%}}/* q2b */@media(min-width:960px){.v-mat .mat{inset:6% 31% -6% -3%}}

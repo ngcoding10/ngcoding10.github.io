@@ -104,3 +104,4 @@ h1,h2,h3,.logo,.visit__tel{font-style:italic}.hero h1{line-height:.95}h2{line-he
 .sy{border-top:2px solid var(--ink)}.sy>div{display:grid;gap:4px 40px;padding:20px 0;border-bottom:1px solid var(--line)}.sy dt{font:italic 700 1.55rem/1.1 var(--fd);letter-spacing:-.03em}.sy dd{font-size:1.12rem;color:var(--mut)}@media(min-width:800px){.sy>div{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:baseline}}
 .hn{display:grid;gap:30px 70px}.hn>*{min-width:0}.hn p+p{margin-top:1em}.hn li{padding:18px 0;border-top:1px solid var(--line)}.hn li b{display:block;font:italic 700 clamp(1.8rem,5vw,2.8rem)/1.05 var(--fd);letter-spacing:-.035em}.hn li span{color:var(--mut)}@media(min-width:900px){.hn{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
 .steps li{border-top-color:var(--acc)}.tone-dark{--acc:#7ea2ff}
+@media(min-width:900px){.hero h1{padding-top:12px}}

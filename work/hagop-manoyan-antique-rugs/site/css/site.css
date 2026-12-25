@@ -95,3 +95,4 @@ h1{line-height:.98}.logo{font-size:1.4rem}.hero{--mut:#4a2c22}.top .btn{backgrou
 @media(min-width:700px){.ft__r{grid-template-columns:1fr 1fr}.ft{--s:1.75px}.ft ul{gap:34px 26px}.ft__n{min-height:0}}
 .yr{display:grid;gap:34px 80px}.yr>*{min-width:0}.yr p+p{margin-top:1em}.yr__b p{font-size:1.1rem;max-width:34em}.yr li{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:4px 18px;padding:18px 0;border-top:1px solid var(--line)}.yr li b{font:400 1.7rem/1 var(--fd);color:var(--acc)}.yr li strong{font-size:1.1rem;display:block}.yr li span{color:var(--mut)}
 @media(min-width:900px){.yr{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+@media(max-width:899px){.rk__v{height:372px}.rk__v>div{width:372px;left:calc(50% - 186px);top:16px}}
